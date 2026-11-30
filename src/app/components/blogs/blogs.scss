@@ -1,31 +1,16 @@
-#blogs-title {
-  font-size: 2rem;
-  font-weight: bold;
-  color: rgb(3, 3, 82);
-  position: relative;
-  display: inline-block;
-  margin-bottom: 2rem;
-  text-align: center;
+.blog-card {
+  display: flex;
+  flex-direction: column;
 }
 
-#blogs-title::after {
-  content: "";
-  display: block;
-  width: 60%;
-  height: 3px;
-  background: rgb(3, 3, 82);
-  margin: 8px auto 0;
-  border-radius: 2px;
-  transition: width 0.5s ease;
+.blog-content {
+  flex: 1;
 }
 
-#blogs-title:hover::after {
-  width: 80%;
+.blog-card h3 {
+  line-height: 1.8;
 }
-    .text-purple {
-      color: #3d2557;
-      font-family: 'Tahoma', sans-serif;
-    }
-    .object-fit-cover {
-      object-fit: cover;
-    }
+
+.blog-card p {
+  font-size: 0.95rem;
+}
