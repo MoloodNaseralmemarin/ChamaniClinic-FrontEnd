@@ -1,16 +1,24 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { BlogDto, PagedResult } from '../models/api.models';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class BlogData {
-private apiUrl = 'https://dr-vahidchamani.ir/api/Blogs';
+  private readonly apiUrl = `${environment.apiBaseUrl}/Blogs`;
 
-  constructor(private http: HttpClient) { }
+  constructor(private readonly http: HttpClient) {}
 
-  getServices(): Observable<any> {
-    return this.http.get<any>(this.apiUrl);
+  getPaged(page = 1, pageSize = 6): Observable<PagedResult<BlogDto>> {
+    const params = new HttpParams()
+      .set('page', page)
+      .set('pageSize', pageSize);
+
+    return this.http.get<PagedResult<BlogDto>>(`${this.apiUrl}/paged`, { params });
+  }
+
+  getById(id: number): Observable<BlogDto> {
+    return this.http.get<BlogDto>(`${this.apiUrl}/${id}`);
   }
 }
