@@ -1,17 +1,16 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { CertificateDto } from '../models/api.models';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class CertificateData {
-  
-  private apiUrl = 'https://dr-vahidchamani.ir/api/Certificates';
+  private readonly apiUrl = `${environment.apiBaseUrl}/Certificates`;
 
-  constructor(private http: HttpClient) { }
+  constructor(private readonly http: HttpClient) {}
 
-  getServices(): Observable<any> {
-    return this.http.get<any>(this.apiUrl);
+  getAll(): Observable<CertificateDto[]> {
+    return this.http.get<CertificateDto[]>(this.apiUrl);
   }
 }
