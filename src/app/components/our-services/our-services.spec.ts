@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { of } from 'rxjs';
+import { ServiceData } from '../../services/service-data';
 import { OurServices } from './our-services';
 
 describe('OurServices', () => {
@@ -8,9 +9,12 @@ describe('OurServices', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OurServices]
-    })
-    .compileComponents();
+      imports: [OurServices],
+      providers: [{
+        provide: ServiceData,
+        useValue: { getServices: () => of([]) }
+      }]
+    }).compileComponents();
 
     fixture = TestBed.createComponent(OurServices);
     component = fixture.componentInstance;
