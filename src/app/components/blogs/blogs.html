@@ -1,29 +1,47 @@
 <section class="py-5 bg-light" aria-labelledby="blogs-title" id="blog">
   <div class="container">
-        <h2 id="blogs-title" class="h4 text-center mb-4">آخرین مطالب</h2>
+    <h2 id="blogs-title" class="h4 text-center mb-4">آخرین مطالب</h2>
 
-    <div class="row g-4">
-      <!-- رویداد 1 -->
-      <div class="col-12 col-md-6 col-lg-4" *ngFor="let blog of blogs()">
+    <p *ngIf="loading()" class="text-center text-muted" role="status">در حال دریافت مطالب...</p>
+    <p *ngIf="errorMessage()" class="alert alert-warning text-center" role="alert">
+      {{ errorMessage() }}
+      <button type="button" class="btn btn-link" (click)="loadPage(page())">تلاش مجدد</button>
+    </p>
+
+    <div class="row g-4" *ngIf="!loading() && blogs().length">
+      <div class="col-12 col-md-6 col-lg-4" *ngFor="let blog of blogs(); trackBy: trackById">
         <article class="card h-100 shadow-sm border-0">
-          <img [src]="'images/' + blog.imageUrl" class="card-img-top" alt="تصویر رویداد 1" />
+          <img
+            [src]="'images/' + blog.imageUrl"
+            class="card-img-top"
+            [alt]="blog.title"
+            loading="lazy"
+          />
 
           <div class="card-body">
-            <h3 class="h5 card-title mb-2">
-              <a href="single.html" class="stretched-link text-decoration-none text-dark">
-                {{ blog.title }}
-              </a>
-            </h3>
+            <h3 class="h5 card-title mb-2 text-dark">{{ blog.title }}</h3>
             <div class="d-flex align-items-center gap-2 small text-muted mb-2">
-              <i class="fas fa-regular fa-clock"></i>
-              <time datetime="2015-08-08T11:00">{{blog.createdDate}}</time>
+              <i class="fas fa-regular fa-clock" aria-hidden="true"></i>
+              <time [attr.datetime]="blog.createdDate">{{ blog.createdDate | date:'yyyy/MM/dd' }}</time>
             </div>
-            <p class="card-text mb-0">
-              {{blog.shortDescription}}
-            </p>
+            <p class="card-text mb-0">{{ blog.shortDescription }}</p>
           </div>
         </article>
       </div>
     </div>
+
+    <p *ngIf="!loading() && !errorMessage() && !blogs().length" class="text-center text-muted">
+      مطلبی برای نمایش وجود ندارد.
+    </p>
+
+    <nav *ngIf="totalPages() > 1" class="d-flex justify-content-center align-items-center gap-3 mt-4" aria-label="صفحه‌بندی مطالب">
+      <button type="button" class="btn btn-outline-primary" (click)="previousPage()" [disabled]="page() <= 1 || loading()">
+        قبلی
+      </button>
+      <span aria-live="polite">صفحه {{ page() }} از {{ totalPages() }}</span>
+      <button type="button" class="btn btn-outline-primary" (click)="nextPage()" [disabled]="page() >= totalPages() || loading()">
+        بعدی
+      </button>
+    </nav>
   </div>
 </section>
