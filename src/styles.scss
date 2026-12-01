@@ -1,241 +1,223 @@
 @font-face {
-  font-family: "Yekan";
-  src: url("/fonts/yekan.ttf") format("truetype");
+  font-family: 'IRANSans';
+  src: url('/fonts/IRANSans.woff') format('woff');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-@font-face {
-  font-family: "IRANSans";
-  src: url("/fonts/IRANSans.ttf") format("truetype");
+:root {
+  color-scheme: light;
+  --clinic-navy: #102a43;
+  --clinic-teal: #087f75;
+  --clinic-teal-dark: #06665f;
+  --clinic-text: #263f56;
+  --clinic-muted: #526779;
+  --clinic-surface: #f5f8fa;
+  --clinic-border: #dce6ec;
+  --clinic-radius: 1rem;
+  --clinic-shadow: 0 12px 36px rgba(16, 42, 67, 0.08);
 }
 
-*{
-    font-family: "IRANSans", sans-serif;
-}
-body{
-direction:rtl;
-}
-html,body{
-	background:#fff;
-	font-size: 100%;
-	 font-family: 'Hind-Regular';
+* {
+  box-sizing: border-box;
 }
 
-header{
-      background-color: rgb(3, 3, 82);
-}
-.active{
-   color: rgb(3, 3, 82) !important;
-}
-header li{
-     color: rgb(235, 235, 240);
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 9rem;
+  background: #fff;
 }
 
-nav{
-  background-color: #fff;
+body {
+  margin: 0;
+  direction: rtl;
+  color: var(--clinic-text);
+  background: #fff;
+  font-family: 'IRANSans', Tahoma, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  text-rendering: optimizeLegibility;
 }
 
-.about-wrapper{
-    background-color: #a1d7f7;
-  
+img {
+  max-width: 100%;
 }
-.banner {
-  position: relative;
-  height: 800px;
-  background: url('/images/5.jpg') no-repeat center center/cover; /* بک‌گراند کلینیک */
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #21a99b;
+  outline-offset: 3px;
+}
+
+::selection {
+  color: #fff;
+  background: var(--clinic-teal);
+}
+
+.section-heading {
+  max-width: 760px;
+  margin: 0 auto 2.5rem;
+}
+
+.section-eyebrow {
+  margin-bottom: 0.45rem;
+  color: var(--clinic-teal);
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+
+.section-title {
+  margin: 0 0 0.75rem;
+  color: var(--clinic-navy);
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.section-intro {
+  margin: 0;
+  color: var(--clinic-muted);
+  line-height: 2;
+}
+
+.services-section {
+  background: var(--clinic-surface);
+}
+
+.service-card,
+.blog-card {
+  height: 100%;
   overflow: hidden;
+  border: 1px solid var(--clinic-border);
+  border-radius: var(--clinic-radius);
+  background: #fff;
+  box-shadow: var(--clinic-shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-.banner-img-wrapper {
-  position: absolute;
-  bottom: 15%;            /* بیاد دقیقا پایین */
-  left: 30%;            /* وسط چین افقی */
-  transform: translateX(-50%);
-  width: 40%;           /* سایز تصویر */
-}
-
-.banner-img-wrapper img {
-  width: 100%;
-  height: auto;
-}
-
-.divider {
-  position: absolute;
-  bottom: -1px;        /* بچسبه به انتهای سکشن */
-  left: 0;
-  width: 100%;
-  line-height: 0;
-}
-.divider svg {
-  display: block;
-  width: 100%;
-  height: 100px;
-}
-
-
-/* تیتر اصلی */
-#services-title {
-  font-size: 2rem;
-  font-weight: bold;
-  color: rgb(3, 3, 82);
+.service-card {
   position: relative;
-  display: inline-block;
-  margin-bottom: 2rem;
-  text-align: center;
+  padding: 1.65rem;
 }
 
-#services-title::after {
-  content: "";
-  display: block;
-  width: 60%;
-  height: 3px;
-  background: rgb(3, 3, 82);
-  margin: 8px auto 0;
-  border-radius: 2px;
-  transition: width 0.5s ease;
+.service-card:hover,
+.blog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 42px rgba(16, 42, 67, 0.12);
 }
 
-#services-title:hover::after {
-  width: 80%;
-}
-
-/* تیتر کارت‌ها */
-.card h3 {
-  font-size: 1.25rem;
-  font-weight: bold;
-  color: rgb(3, 3, 82);
-  position: relative;
-  display: inline-block;
+.service-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
   margin-bottom: 1rem;
+  border-radius: 0.8rem;
+  color: var(--clinic-teal-dark);
+  background: #e8f6f3;
+  font-weight: 800;
+  direction: ltr;
 }
 
-.card h3::after {
-  content: "";
+.service-card h3,
+.blog-card h3 {
+  margin-bottom: 0.75rem;
+  color: var(--clinic-navy);
+  font-size: 1.12rem;
+  font-weight: 750;
+  line-height: 1.8;
+}
+
+.service-card p,
+.blog-card p {
+  margin: 0;
+  color: var(--clinic-muted);
+  line-height: 2;
+}
+
+.blogs-section {
+  background: var(--clinic-surface);
+}
+
+.blog-image {
   display: block;
-  width: 40%;
-  height: 2px;
-  background: rgb(3, 3, 82);
-  margin: 6px auto 0;
-  border-radius: 2px;
-  transition: width 0.5s ease;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  background: #eaf0f3;
 }
 
-.card h3:hover::after {
-  width: 60%;
+.blog-content {
+  padding: 1.35rem;
 }
 
-
-li i {
-  margin-left: 8px; /* فاصله از سمت چپ متن */
-  color: green;     /* اختیاری: رنگ آیکون */
-}
-
-
-article i{
-  color: rgb(3, 3, 82);
-}
-
-h3{
-  color: rgb(3, 3, 82) !important;
-}
-article p{
-font-size: 1.1em;
-  color: #333;
-  line-height: 1.8em;
-  text-align: justify;
-}
-
-#blogs-title {
-  font-size: 2rem;
-  font-weight: bold;
-  color: rgb(3, 3, 82);
-  position: relative;
+.blog-date {
   display: inline-block;
-  margin-bottom: 2rem;
-  text-align: center;
-}
-
-#blogs-title::after {
-  content: "";
-  display: block;
-  width: 60%;
-  height: 3px;
-  background: rgb(3, 3, 82);
-  margin: 8px auto 0;
-  border-radius: 2px;
-  transition: width 0.5s ease;
-}
-
-#blogs-title:hover::after {
-  width: 80%;
-}
-    .text-purple {
-      color: #3d2557;
-      font-family: 'Tahoma', sans-serif;
-    }
-    .object-fit-cover {
-      object-fit: cover;
-    }
-/* فوتر اصلی */
-footer {
-  position: relative;
-  height: 345px;
-  background: url('/images/footer.jpg') no-repeat center center/cover; /* بک‌گراند کلینیک */
-  overflow: hidden;
-    color: #fff;
-    padding: 20px 10px;
-}
-
-/* تیتر ستون‌ها */
-footer h5 {
-  font-weight: bold;
-  margin-bottom: 1rem;
-  color: #fff;
-  font-size: 1.1rem;
-}
-footer p {
-  color: #fff;
-}
-
-/* لینک‌ها */
-footer a {
-  color: #fff;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-footer a:hover {
-  color: #f0a500; /* هاور زرد ملایم */
-}
-
-/* شبکه‌های اجتماعی */
-footer .social a {
-  font-size: 1.3rem;
-  color: #fff;
-  transition: color 0.3s ease;
-}
-
-footer .social a:hover {
-  color: #f0a500;
-}
-
-/* ستون‌ها */
-footer .row > div {
-  margin-bottom: 1.5rem;
-}
-
-/* بخش پایین فوتر */
-footer .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
-  margin-top: 2rem;
-  padding-top: 1rem;
+  margin-bottom: 0.65rem;
+  color: #64798a;
   font-size: 0.85rem;
-  color: #ccc;
 }
 
-.section-about{
-  display: inline-block;
+.content-state {
+  margin: 1.5rem auto;
+  padding: 1.25rem;
+  border: 1px solid var(--clinic-border);
+  border-radius: 0.85rem;
+  color: var(--clinic-muted);
+  background: #fff;
+  text-align: center;
 }
-.phone-text
-{
-  font-family: "IRANSans";
+
+.btn-primary {
+  --bs-btn-bg: var(--clinic-teal);
+  --bs-btn-border-color: var(--clinic-teal);
+  --bs-btn-hover-bg: var(--clinic-teal-dark);
+  --bs-btn-hover-border-color: var(--clinic-teal-dark);
+  --bs-btn-active-bg: var(--clinic-teal-dark);
+  --bs-btn-active-border-color: var(--clinic-teal-dark);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--clinic-teal-dark);
+  --bs-btn-border-color: var(--clinic-teal);
+  --bs-btn-hover-bg: var(--clinic-teal);
+  --bs-btn-hover-border-color: var(--clinic-teal);
+}
+
+@media (max-width: 767.98px) {
+  html {
+    scroll-padding-top: 7rem;
+  }
+
+  body {
+    font-size: 15px;
+  }
+
+  .section-heading {
+    margin-bottom: 1.75rem;
+  }
+
+  .service-card {
+    padding: 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

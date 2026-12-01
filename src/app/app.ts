@@ -1,18 +1,17 @@
-import { Component, signal } from '@angular/core';
-import { Banner } from './components/banner/banner';
+import { Component } from '@angular/core';
 import { About } from './components/about/about';
+import { Banner } from './components/banner/banner';
 import { Blogs } from './components/blogs/blogs';
+import { Certificate } from './components/certificate/certificate';
 import { Footer } from './components/footer/footer';
 import { Header } from './components/header/header';
 import { OurServices } from './components/our-services/our-services';
-import { Certificate } from "./components/certificate/certificate";
 
 @Component({
   selector: 'app-root',
-  imports: [About, Banner, Blogs, Footer, Header, OurServices, Footer, Certificate],
+  standalone: true,
+  imports: [Header, Banner, OurServices, About, Certificate, Blogs, Footer],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
-export class App {
-  protected readonly title = signal('ChamaniClinic-Client');
-}
+export class App {}

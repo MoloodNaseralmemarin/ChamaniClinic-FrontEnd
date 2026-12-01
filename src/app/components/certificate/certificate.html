@@ -1,27 +1,35 @@
-<section class="py-5 bg-light" aria-labelledby="blogs-title" id="certificate">
+<section class="certificate-section py-5" aria-labelledby="certificate-title" id="certificate">
   <div class="container">
-        <h2 id="blogs-title" class="h4 text-center mb-4"> گواهی نامه ها</h2>
-
-<div class="swiper mySwiper" *ngIf="images().length > 0">
-  <div class="swiper-wrapper">
-    <div class="swiper-slide" *ngFor="let img of images(); let i = index">
-      <img [src]="'images/' + img" class="img-fluid" (click)="openModal(i)" style="cursor:pointer;" />
+    <div class="section-heading text-center">
+      <p class="section-eyebrow">سوابق علمی و حرفه‌ای</p>
+      <h2 id="certificate-title" class="section-title">مدارک و گواهی‌نامه‌ها</h2>
     </div>
-  </div>
-  <div class="swiper-button-next"></div>
-  <div class="swiper-button-prev"></div>
-  <div class="swiper-pagination"></div>
-</div>
 
-<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content bg-transparent border-0">
-      <div class="modal-body p-0">
-        <img [src]="'images/' + currentImage()" class="img-fluid w-100" alt="Modal Image" />
+    <div class="swiper mySwiper" *ngIf="images().length > 0">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide" *ngFor="let img of images(); let i = index">
+          <button type="button" class="certificate-image-button" (click)="openModal(i)" [attr.aria-label]="'نمایش گواهی‌نامه شماره ' + (i + 1)">
+            <img [src]="imageUrl(img)" class="img-fluid" [alt]="'گواهی‌نامه و مدرک حرفه‌ای شماره ' + (i + 1)" loading="lazy" decoding="async">
+          </button>
+        </div>
       </div>
-      <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+      <div class="swiper-button-next" aria-label="مدرک بعدی"></div>
+      <div class="swiper-button-prev" aria-label="مدرک قبلی"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+
+    <p *ngIf="images().length === 0" class="content-state" role="status">مدارک در حال حاضر برای نمایش در دسترس نیستند.</p>
+
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="certificate-modal-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content bg-transparent border-0">
+          <div class="modal-body p-0">
+            <h3 id="certificate-modal-title" class="visually-hidden">نمایش تصویر گواهی‌نامه</h3>
+            <img [src]="imageUrl(currentImage())" class="img-fluid w-100" alt="نمای بزرگ گواهی‌نامه" />
+          </div>
+          <button type="button" class="btn-close position-absolute top-0 end-0 m-3 bg-white" data-bs-dismiss="modal" aria-label="بستن تصویر"></button>
+        </div>
+      </div>
     </div>
   </div>
-</div>
-</div>
 </section>

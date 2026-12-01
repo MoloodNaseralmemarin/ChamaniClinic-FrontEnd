@@ -1,55 +1,84 @@
-footer {
+.site-footer {
   position: relative;
-  height: 345px;
-  background: url('/images/footer.jpg') no-repeat center center/cover; /* بک‌گراند کلینیک */
-  overflow: hidden;
-    color: #fff;
-    padding: 20px 10px;
+  overflow: visible;
+  padding: clamp(2.5rem, 5vw, 4rem) 0 1.25rem;
+  color: #eef5f8;
+  background:
+    linear-gradient(110deg, rgba(13, 39, 61, 0.97), rgba(17, 61, 76, 0.94)),
+    url('/images/footer.jpg') center / cover;
 }
 
-/* تیتر ستون‌ها */
-footer h5 {
-  font-weight: bold;
+.site-footer h2,
+.site-footer h3 {
   margin-bottom: 1rem;
   color: #fff;
-  font-size: 1.1rem;
-}
-footer p {
-  color: #fff;
+  font-weight: 750;
+  line-height: 1.7;
 }
 
-/* لینک‌ها */
-footer a {
+.site-footer h2 {
+  font-size: 1.2rem;
+}
+
+.site-footer h3 {
+  font-size: 1rem;
+}
+
+.site-footer p,
+.site-footer address {
+  color: #dce8ee;
+  line-height: 2;
+  font-style: normal;
+}
+
+.footer-contact-link,
+.footer-map-link {
+  display: block;
+  width: fit-content;
+  margin-top: 0.55rem;
   color: #fff;
   text-decoration: none;
-  transition: color 0.3s ease;
+  font-weight: 600;
 }
 
-footer a:hover {
-  color: #f0a500; /* هاور زرد ملایم */
+.footer-map-link {
+  color: #9ce4d8;
 }
 
-/* شبکه‌های اجتماعی */
-footer .social a {
-  font-size: 1.3rem;
-  color: #fff;
-  transition: color 0.3s ease;
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: #9ce4d8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-footer .social a:hover {
-  color: #f0a500;
+.footer-nav {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* ستون‌ها */
-footer .row > div {
-  margin-bottom: 1.5rem;
+.footer-nav a {
+  color: #dce8ee;
+  text-decoration: none;
 }
 
-/* بخش پایین فوتر */
-footer .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
+.footer-bottom {
   margin-top: 2rem;
   padding-top: 1rem;
-  font-size: 0.85rem;
-  color: #ccc;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 767.98px) {
+  .site-footer {
+    padding-top: 2.5rem;
+  }
 }

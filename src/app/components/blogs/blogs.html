@@ -1,29 +1,34 @@
-<section class="py-5 bg-light" aria-labelledby="blogs-title" id="blog">
+<section class="blogs-section py-5" aria-labelledby="blogs-title" id="blog">
   <div class="container">
-        <h2 id="blogs-title" class="h4 text-center mb-4">آخرین مطالب</h2>
+    <div class="section-heading text-center">
+      <p class="section-eyebrow">دانش و آگاهی</p>
+      <h2 id="blogs-title" class="section-title">مقالات و مطالب آموزشی</h2>
+      <p class="section-intro">مطالب کاربردی درباره ارتوز، پروتز و مراقبت‌های مرتبط با حرکت و سلامت</p>
+    </div>
 
-    <div class="row g-4">
-      <!-- رویداد 1 -->
+    <div class="row g-4" *ngIf="blogs().length; else blogsState">
       <div class="col-12 col-md-6 col-lg-4" *ngFor="let blog of blogs()">
-        <article class="card h-100 shadow-sm border-0">
-          <img [src]="'images/' + blog.imageUrl" class="card-img-top" alt="تصویر رویداد 1" />
-
-          <div class="card-body">
-            <h3 class="h5 card-title mb-2">
-              <a href="single.html" class="stretched-link text-decoration-none text-dark">
-                {{ blog.title }}
-              </a>
-            </h3>
-            <div class="d-flex align-items-center gap-2 small text-muted mb-2">
-              <i class="fas fa-regular fa-clock"></i>
-              <time datetime="2015-08-08T11:00">{{blog.createdDate}}</time>
-            </div>
-            <p class="card-text mb-0">
-              {{blog.shortDescription}}
-            </p>
+        <article class="blog-card h-100">
+          <img
+            *ngIf="blog.imageUrl"
+            [src]="imageUrl(blog.imageUrl)"
+            class="blog-image"
+            [alt]="blog.title || 'تصویر مقاله آموزشی کلینیک دکتر وحید چمنی'"
+            loading="lazy"
+            decoding="async">
+          <div class="blog-content">
+            <h3>{{ blog.title }}</h3>
+            <time *ngIf="blog.createdDate" class="blog-date">{{ blog.createdDate }}</time>
+            <p>{{ blog.shortDescription }}</p>
           </div>
         </article>
       </div>
     </div>
+
+    <ng-template #blogsState>
+      <p class="content-state" role="status" aria-live="polite" *ngIf="loading()">در حال دریافت مطالب...</p>
+      <p class="content-state" role="status" *ngIf="!loading() && hasError()">دریافت مطالب با مشکل روبه‌رو شد. لطفاً بعداً دوباره مراجعه کنید.</p>
+      <p class="content-state" role="status" *ngIf="!loading() && !hasError()">در حال حاضر مطلبی برای نمایش در دسترس نیست.</p>
+    </ng-template>
   </div>
 </section>

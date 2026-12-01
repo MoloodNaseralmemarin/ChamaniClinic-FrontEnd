@@ -1,5 +1,6 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { OurServices } from './our-services';
 
 describe('OurServices', () => {
@@ -8,12 +9,14 @@ describe('OurServices', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OurServices]
-    })
-    .compileComponents();
+      imports: [OurServices],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(OurServices);
     component = fixture.componentInstance;
+    fixture.detectChanges();
+    TestBed.inject(HttpTestingController).match(() => true).forEach(request => request.flush([]));
     fixture.detectChanges();
   });
 
