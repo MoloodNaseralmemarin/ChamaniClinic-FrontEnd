@@ -3,28 +3,24 @@
     <div class="row align-items-center g-4 g-lg-5">
       <div class="col-lg-5">
         <div class="about-image-wrap">
-          <img src="/images/img.jpg" class="img-fluid" alt="دکتر وحید چمنی، متخصص ارتوز و پروتز" loading="lazy" decoding="async">
+          <picture *ngIf="siteSettings.settings() as site">
+            <source media="(max-width: 767px)" [srcset]="site.doctorMobileImageUrl">
+            <img [src]="site.doctorDesktopImageUrl" class="img-fluid" alt="دکتر وحید چمنی، متخصص ارتوز و پروتز" loading="lazy" decoding="async">
+          </picture>
         </div>
       </div>
-
       <div class="col-lg-7">
         <p class="section-eyebrow">آشنایی با پزشک</p>
         <h2 id="about-title" class="section-title">درباره دکتر وحید چمنی</h2>
-        <p class="about-lead">
-          دکتر وحید چمنی، متخصص ارتوز و پروتز، با بیش از ۱۵ سال تجربه بالینی در حوزه طراحی،
-          ارزیابی و ارائه راهکارهای ارتوزی و پروتزی، در همدان فعالیت می‌کند.
-        </p>
-        <p>
-          رویکرد کلینیک بر ارزیابی دقیق شرایط هر مراجعه‌کننده و انتخاب راهکار متناسب با نیازهای
-          عملکردی او استوار است؛ از ارتوزهای اندام و ستون فقرات تا انواع پروتزهای اندام.
-        </p>
+        <p class="about-lead">دکتر وحید چمنی، متخصص ارتوز و پروتز، با بیش از ۱۵ سال تجربه بالینی در حوزه طراحی، ارزیابی و ارائه راهکارهای ارتوزی و پروتزی، در همدان فعالیت می‌کند.</p>
+        <p>رویکرد کلینیک بر ارزیابی دقیق شرایط هر مراجعه‌کننده و انتخاب راهکار متناسب با نیازهای عملکردی او استوار است؛ از ارتوزهای اندام و ستون فقرات تا انواع پروتزهای اندام.</p>
         <ul class="about-highlights">
           <li>گذراندن دوره تخصصی مرتبط با انحرافات ستون فقرات در اسپانیا</li>
           <li>سابقه فعالیت آموزشی به‌عنوان مدرس دانشگاه علوم پزشکی همدان</li>
           <li>تجربه در حوزه ارتوزهای اندام فوقانی، اندام تحتانی و ستون فقرات</li>
           <li>ارائه خدمات مرتبط با پروتزهای اندام فوقانی، تحتانی و پروتزهای زیبایی</li>
         </ul>
-        <a class="btn btn-outline-primary mt-2" href="#contact">ارتباط با کلینیک</a>
+        <a class="btn btn-outline-primary mt-2" href="/#contact">ارتباط با کلینیک</a>
       </div>
     </div>
   </div>

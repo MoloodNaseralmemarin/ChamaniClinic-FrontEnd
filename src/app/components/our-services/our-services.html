@@ -11,13 +11,16 @@
         <article class="service-card h-100">
           <span class="service-number" aria-hidden="true">{{ (i + 1).toString().padStart(2, '0') }}</span>
           <h3>{{ service.title }}</h3>
-          <p>{{ service.description }}</p>
+          <p class="service-summary">{{ service.description }}</p>
+          <a class="service-detail-link" [routerLink]="['/services', service.id, slugify(service.title)]" [attr.aria-label]="'مطالعه جزئیات ' + service.title">
+            مشاهده جزئیات خدمت
+          </a>
         </article>
       </div>
     </div>
 
     <ng-template #servicesState>
-      <p class="content-state" role="status" aria-live="polite" *ngIf="loading()">در حال دریافت فهرست خدمات...</p>
+      <p class="content-state" role="status" *ngIf="loading()">در حال دریافت فهرست خدمات...</p>
       <p class="content-state" role="status" *ngIf="!loading() && hasError()">دریافت اطلاعات خدمات با مشکل روبه‌رو شد. برای راهنمایی با کلینیک تماس بگیرید.</p>
       <p class="content-state" role="status" *ngIf="!loading() && !hasError()">اطلاعات خدمات در حال حاضر برای نمایش در دسترس نیست.</p>
     </ng-template>

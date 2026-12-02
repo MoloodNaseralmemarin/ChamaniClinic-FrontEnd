@@ -1,5 +1,3 @@
-import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { ServiceData } from '../../services/service-data';
@@ -12,20 +10,15 @@ describe('OurServices', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [OurServices],
-      providers: [{
-        provide: ServiceData,
-        useValue: { getServices: () => of([]) }
-      }]
+      providers: [{ provide: ServiceData, useValue: { getServices: () => of([]) } }]
     }).compileComponents();
-
     fixture = TestBed.createComponent(OurServices);
     component = fixture.componentInstance;
     fixture.detectChanges();
-    TestBed.inject(HttpTestingController).match(() => true).forEach(request => request.flush([]));
-    fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('should create and load the services list', () => {
     expect(component).toBeTruthy();
+    expect(component.services()).toEqual([]);
   });
 });

@@ -1,5 +1,6 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { SiteSettingsData } from '../../services/site-settings-data';
 import { Header } from './header';
 
 describe('Header', () => {
@@ -8,16 +9,13 @@ describe('Header', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Header]
-    })
-    .compileComponents();
-
+      imports: [Header],
+      providers: [{ provide: SiteSettingsData, useValue: { settings: signal(null), load: () => {} } }]
+    }).compileComponents();
     fixture = TestBed.createComponent(Header);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+  it('should create', () => expect(component).toBeTruthy());
 });

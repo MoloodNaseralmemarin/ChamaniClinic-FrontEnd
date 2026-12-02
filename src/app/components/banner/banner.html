@@ -1,4 +1,9 @@
 <section class="hero" id="home" aria-labelledby="hero-title">
+  <picture class="hero-picture" *ngIf="siteSettings.settings() as site">
+    <source media="(max-width: 767px)" [srcset]="site.heroMobileImageUrl">
+    <img [src]="site.heroDesktopImageUrl" alt="" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="hero-overlay"></div>
   <div class="container hero-content">
     <p class="hero-eyebrow">کلینیک تخصصی ارتوز و پروتز در همدان</p>
     <h1 id="hero-title">حرکت بهتر، زندگی باکیفیت‌تر</h1>
@@ -7,7 +12,7 @@
       با همراهی دکتر وحید چمنی.
     </p>
     <div class="hero-actions">
-      <a class="btn btn-primary btn-lg" href="tel:+988132515680">تماس با کلینیک</a>
+      <a class="btn btn-primary btn-lg" [href]="'tel:' + (siteSettings.settings()?.phoneNumber || '08132515680')">تماس با کلینیک</a>
       <a class="btn btn-outline-light btn-lg" href="#services">مشاهده خدمات</a>
     </div>
   </div>
