@@ -1,34 +1,47 @@
 <section class="blogs-section py-5" aria-labelledby="blogs-title" id="blog">
   <div class="container">
-    <div class="section-heading text-center">
-      <p class="section-eyebrow">دانش و آگاهی</p>
-      <h2 id="blogs-title" class="section-title">مقالات و مطالب آموزشی</h2>
-      <p class="section-intro">مطالب کاربردی درباره ارتوز، پروتز و مراقبت‌های مرتبط با حرکت و سلامت</p>
-    </div>
+    <h2 id="blogs-title" class="h4 text-center mb-4">آخرین مطالب</h2>
 
-    <div class="row g-4" *ngIf="blogs().length; else blogsState">
-      <div class="col-12 col-md-6 col-lg-4" *ngFor="let blog of blogs()">
-        <article class="blog-card h-100">
+    <p *ngIf="loading()" class="text-center text-muted" role="status">در حال دریافت مطالب...</p>
+    <p *ngIf="errorMessage()" class="alert alert-warning text-center" role="alert">
+      {{ errorMessage() }}
+      <button type="button" class="btn btn-link" (click)="loadPage(page())">تلاش مجدد</button>
+    </p>
+
+    <div class="row g-4" *ngIf="!loading() && blogs().length">
+      <div class="col-12 col-md-6 col-lg-4" *ngFor="let blog of blogs(); trackBy: trackById">
+        <article class="card h-100 shadow-sm border-0">
           <img
-            *ngIf="blog.imageUrl"
-            [src]="imageUrl(blog.imageUrl)"
-            class="blog-image"
-            [alt]="blog.title || 'تصویر مقاله آموزشی کلینیک دکتر وحید چمنی'"
+            [src]="'images/' + blog.imageUrl"
+            class="card-img-top"
+            [alt]="blog.title"
             loading="lazy"
-            decoding="async">
-          <div class="blog-content">
-            <h3>{{ blog.title }}</h3>
-            <time *ngIf="blog.createdDate" class="blog-date">{{ blog.createdDate }}</time>
-            <p>{{ blog.shortDescription }}</p>
+          />
+
+          <div class="card-body">
+            <h3 class="h5 card-title mb-2 text-dark">{{ blog.title }}</h3>
+            <div class="d-flex align-items-center gap-2 small text-muted mb-2">
+              <i class="fas fa-regular fa-clock" aria-hidden="true"></i>
+              <time [attr.datetime]="blog.createdDate">{{ blog.createdDate | date:'yyyy/MM/dd' }}</time>
+            </div>
+            <p class="card-text mb-0">{{ blog.shortDescription }}</p>
           </div>
         </article>
       </div>
     </div>
 
-    <ng-template #blogsState>
-      <p class="content-state" role="status" aria-live="polite" *ngIf="loading()">در حال دریافت مطالب...</p>
-      <p class="content-state" role="status" *ngIf="!loading() && hasError()">دریافت مطالب با مشکل روبه‌رو شد. لطفاً بعداً دوباره مراجعه کنید.</p>
-      <p class="content-state" role="status" *ngIf="!loading() && !hasError()">در حال حاضر مطلبی برای نمایش در دسترس نیست.</p>
-    </ng-template>
+    <p *ngIf="!loading() && !errorMessage() && !blogs().length" class="text-center text-muted">
+      مطلبی برای نمایش وجود ندارد.
+    </p>
+
+    <nav *ngIf="totalPages() > 1" class="d-flex justify-content-center align-items-center gap-3 mt-4" aria-label="صفحه‌بندی مطالب">
+      <button type="button" class="btn btn-outline-primary" (click)="previousPage()" [disabled]="page() <= 1 || loading()">
+        قبلی
+      </button>
+      <span aria-live="polite">صفحه {{ page() }} از {{ totalPages() }}</span>
+      <button type="button" class="btn btn-outline-primary" (click)="nextPage()" [disabled]="page() >= totalPages() || loading()">
+        بعدی
+      </button>
+    </nav>
   </div>
 </section>

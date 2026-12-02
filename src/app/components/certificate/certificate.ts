@@ -1,6 +1,6 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, PLATFORM_ID, signal } from '@angular/core';
+import { CertificateData } from '../../services/certificate-data';
 import Swiper from 'swiper';
 import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 
@@ -20,33 +20,25 @@ export class Certificate implements OnInit, AfterViewInit, OnDestroy {
   private swiper?: Swiper;
 
   constructor(
-    private readonly http: HttpClient,
-    @Inject(PLATFORM_ID) private readonly platformId: object,
+    private readonly certificateData: CertificateData,
+    @Inject(PLATFORM_ID) private readonly platformId: Object
   ) {}
 
   ngOnInit(): void {
-    this.http.get<any[]>('https://dr-vahidchamani.ir/api/Certificates').subscribe({
+    this.certificateData.getAll().subscribe({
       next: data => {
         this.images.set(Array.isArray(data) ? data.map(item => item?.imageUrl).filter(Boolean) : []);
         this.initSwiper();
       },
-      error: () => this.images.set([]),
+      error: err => console.error('خطا در دریافت گواهی‌نامه‌ها:', err)
     });
   }
 
   ngAfterViewInit(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-    const modalElement = document.getElementById('imageModal');
-    if (modalElement && typeof bootstrap !== 'undefined') {
-      this.modal = new bootstrap.Modal(modalElement);
+    if (isPlatformBrowser(this.platformId)) {
+      const modalEl = document.getElementById('imageModal');
+      if (modalEl) this.modal = new bootstrap.Modal(modalEl);
     }
-  }
-
-  imageUrl(path: string): string {
-    if (!path) return '';
-    if (/^https?:\/\//i.test(path)) return path;
-    const normalized = path.replace(/^\/+/, '');
-    return normalized.startsWith('images/') ? '/' + normalized : '/images/' + normalized;
   }
 
   private initSwiper(): void {
@@ -54,42 +46,37 @@ export class Certificate implements OnInit, AfterViewInit, OnDestroy {
     if (this.swiper) this.swiper.destroy(true, true);
 
     setTimeout(() => {
-      const element = document.querySelector('.mySwiper');
-      if (!element) return;
-      this.swiper = new Swiper(element as HTMLElement, {
+      this.swiper = new Swiper('.mySwiper', {
         modules: [Navigation, Pagination, Autoplay],
-        slidesPerView: 1,
-        spaceBetween: 12,
+        slidesPerView: 4,
+        spaceBetween: 10,
         navigation: {
           nextEl: '.swiper-button-next',
-          prevEl: '.swiper-button-prev',
+          prevEl: '.swiper-button-prev'
         },
         pagination: {
           el: '.swiper-pagination',
-          clickable: true,
+          clickable: true
         },
         autoplay: {
-          delay: 4500,
-          disableOnInteraction: true,
+          delay: 3000,
+          disableOnInteraction: false
         },
         breakpoints: {
-          576: { slidesPerView: 2, spaceBetween: 16 },
-          768: { slidesPerView: 3, spaceBetween: 18 },
-          1200: { slidesPerView: 3, spaceBetween: 20 },
-        },
+          0: { slidesPerView: 1, spaceBetween: 5 },
+          768: { slidesPerView: 3, spaceBetween: 10 },
+          1200: { slidesPerView: 3, spaceBetween: 10 }
+        }
       });
-    });
+    }, 0);
   }
 
   openModal(index: number): void {
-    const image = this.images()[index];
-    if (!image) return;
-    this.currentImage.set(image);
+    this.currentImage.set(this.images()[index]);
     this.modal?.show();
   }
 
   ngOnDestroy(): void {
-    this.swiper?.destroy(true, true);
-    this.modal?.dispose();
+    this.swiper?.destroy();
   }
 }
