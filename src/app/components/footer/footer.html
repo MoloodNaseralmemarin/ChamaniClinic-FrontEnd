@@ -1,26 +1,103 @@
 <footer class="site-footer" id="contact" *ngIf="siteSettings.settings() as site">
-  <div class="container">
+  <!-- Responsive Footer Background -->
+  <picture class="site-footer__background" aria-hidden="true">
+    <!-- AVIF -->
+    <source
+      *ngIf="site.footerImageUrl"
+      type="image/avif"
+      srcset="
+        /assets/images/footer-480.avif   480w,
+        /assets/images/footer-768.avif   768w,
+        /assets/images/footer-1200.avif 1200w
+      "
+      [attr.srcset]="
+        '/assets/images/footer-480.avif 480w, ' +
+        '/assets/images/footer-768.avif 768w, ' +
+        '/assets/images/footer-1200.avif 1200w, ' +
+        site.footerImageUrl +
+        ' 1500w'
+      "
+      sizes="100vw"
+    />
+
+    <!-- WebP -->
+    <source
+      *ngIf="site.footerImageWebpUrl"
+      type="image/webp"
+      [attr.srcset]="
+        '/assets/images/footer-480.webp 480w, ' +
+        '/assets/images/footer-768.webp 768w, ' +
+        '/assets/images/footer-1200.webp 1200w, ' +
+        site.footerImageWebpUrl +
+        ' 1500w'
+      "
+      sizes="100vw"
+    />
+
+    <!-- Fallback -->
+    <img
+      [src]="site.footerImageWebpUrl || site.footerImageUrl || '/assets/images/footer-1500.webp'"
+      alt=""
+      width="1500"
+      height="342"
+      loading="lazy"
+      decoding="async"
+    />
+  </picture>
+
+  <div class="container site-footer__content">
     <div class="row g-4">
+      <!-- Clinic Information -->
       <div class="col-12 col-md-5">
         <h2>{{ site.clinicName }}</h2>
+
         <p>خدمات تخصصی ارتوز و پروتز با ارزیابی و طراحی متناسب با نیاز هر مراجعه‌کننده در همدان.</p>
-        <a class="instagram-link" [href]="site.instagramUrl" target="_blank" rel="noopener noreferrer" aria-label="صفحه اینستاگرام کلینیک">
-          <i class="fab fa-instagram" aria-hidden="true"></i> اینستاگرام کلینیک
+
+        <a
+          *ngIf="site.instagramUrl"
+          class="instagram-link"
+          [href]="site.instagramUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="صفحه اینستاگرام کلینیک"
+        >
+          <i class="fab fa-instagram fa-lg" aria-hidden="true"></i>
         </a>
       </div>
 
+      <!-- Contact Information -->
       <div class="col-12 col-md-5">
         <h3>نشانی و راه‌های ارتباطی</h3>
+
         <address>{{ site.address }}</address>
-        <a class="footer-contact-link" [href]="'tel:' + site.phoneNumber" dir="ltr">{{ site.phoneNumber }}</a>
-        <p class="reception-schedule">{{ site.receptionSchedule }}</p>
-        <a class="footer-map-link" href="https://www.google.com/maps/search/?api=1&query=کلینیک+ارتوز+و+پروتز+دکتر+وحید+چمنی+همدان" target="_blank" rel="noopener noreferrer">
+
+        <a
+          *ngIf="site.phoneNumber"
+          class="footer-contact-link"
+          [href]="'tel:' + site.phoneNumber"
+          dir="ltr"
+        >
+          {{ site.phoneNumber }}
+        </a>
+
+        <p class="reception-schedule">
+          {{ site.receptionSchedule }}
+        </p>
+
+        <a
+          class="footer-map-link"
+          href="https://www.google.com/maps/search/?api=1&query=کلینیک+ارتوز+و+پروتز+دکتر+وحید+چمنی+همدان"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           مشاهده نشانی روی نقشه
         </a>
       </div>
 
+      <!-- Quick Navigation -->
       <div class="col-12 col-md-2">
         <h3>دسترسی سریع</h3>
+
         <ul class="footer-nav">
           <li><a href="/#home">صفحه اصلی</a></li>
           <li><a href="/#services">خدمات تخصصی</a></li>
@@ -31,12 +108,11 @@
       </div>
     </div>
 
+    <!-- Footer Copyright -->
     <div class="footer-bottom">
       <p>تمام حقوق مادی و معنوی این وب‌سایت متعلق به دکتر وحید چمنی است.</p>
-      <a class="footer-credit" [href]="site.attributionUrl" target="_blank" rel="noopener noreferrer">
-        <img [src]="site.footerImageUrl" alt="" loading="lazy">
-        <span>{{ site.attributionText }}</span>
-      </a>
+
+      <span>{{ site.attributionText }}</span>
     </div>
   </div>
 </footer>

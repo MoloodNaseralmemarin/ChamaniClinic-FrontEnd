@@ -21,8 +21,8 @@ export interface SiteSettingsDto {
   receptionSchedule: string;
   logoUrl: string;
   footerImageUrl: string;
+  footerImageWebpUrl: string;
   attributionText: string;
-  attributionUrl: string;
   heroDesktopImageUrl: string;
   heroMobileImageUrl: string;
   doctorDesktopImageUrl: string;
