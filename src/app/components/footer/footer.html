@@ -1,11 +1,18 @@
 <footer class="site-footer" id="contact" *ngIf="siteSettings.settings() as site">
   <picture class="site-footer__background" aria-hidden="true">
+    <source
+      *ngIf="site.footerImageAvifUrl"
+      type="image/avif"
+      [srcset]="resolveAssetUrl(site.footerImageAvifUrl)"
+    />
     <img
-      [src]="resolveAssetUrl(site.footerImageWebpUrl || site.footerImageUrl) || '/assets/images/footer-1500.webp'"
+      *ngIf="site.footerImageWebpUrl || site.footerImageUrl"
+      [src]="resolveAssetUrl(site.footerImageWebpUrl || site.footerImageUrl)"
       alt=""
       width="1500"
       height="342"
-      loading="lazy"
+      loading="eager"
+      fetchpriority="high"
       decoding="async"
     />
   </picture>
