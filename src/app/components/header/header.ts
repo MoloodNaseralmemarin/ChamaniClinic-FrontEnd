@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { SiteSettingsData } from '../../services/site-settings-data';
+import { resolveAssetUrl } from '../../utils/asset-url';
 
 @Component({
   selector: 'app-header',
@@ -10,12 +11,9 @@ import { SiteSettingsData } from '../../services/site-settings-data';
   styleUrl: './header.scss'
 })
 export class Header {
-  constructor(readonly siteSettings: SiteSettingsData) {
-    this.siteSettings.load();
-  }
+  constructor(readonly siteSettings: SiteSettingsData) { this.siteSettings.load(); }
 
-  getPhoneHref(phoneNumber: string): string {
-    const normalizedPhone = phoneNumber.replace(/[^\d+]/g, '');
-    return normalizedPhone ? `tel:${normalizedPhone}` : '';
+  resolveAssetUrl(value: string | null | undefined): string {
+    return resolveAssetUrl(value);
   }
 }
