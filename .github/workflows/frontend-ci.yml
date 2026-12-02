@@ -35,4 +35,12 @@ jobs:
       - name: Run unit tests
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
-        run: npm test -- --watch=false --browsers=ChromeHeadless
+        run: |
+          export REAL_CHROME_BIN="$CHROME_BIN"
+          cat > "$RUNNER_TEMP/chrome-no-sandbox" <<'EOF'
+          #!/usr/bin/env bash
+          exec "$REAL_CHROME_BIN" --no-sandbox --disable-dev-shm-usage "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/chrome-no-sandbox"
+          export CHROME_BIN="$RUNNER_TEMP/chrome-no-sandbox"
+          npm test -- --watch=false --browsers=ChromeHeadless
