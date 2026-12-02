@@ -20,8 +20,6 @@ describe('Certificate', () => {
     fixture = TestBed.createComponent(Certificate);
     component = fixture.componentInstance;
     fixture.detectChanges();
-    TestBed.inject(HttpTestingController).match(() => true).forEach(request => request.flush([]));
-    fixture.detectChanges();
   });
 
   it('should create', () => {

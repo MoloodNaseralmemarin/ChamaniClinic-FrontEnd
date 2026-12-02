@@ -1,6 +1,7 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, PLATFORM_ID, signal } from '@angular/core';
 import { CertificateData } from '../../services/certificate-data';
+import { environment } from '../../../environments/environment';
 import Swiper from 'swiper';
 import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 
@@ -38,6 +39,26 @@ export class Certificate implements OnInit, AfterViewInit, OnDestroy {
     if (isPlatformBrowser(this.platformId)) {
       const modalEl = document.getElementById('imageModal');
       if (modalEl) this.modal = new bootstrap.Modal(modalEl);
+    }
+  }
+
+  /**
+   * API may return either an absolute image URL or a path relative to the
+   * backend host. Resolve relative paths against the API host, not /api.
+   */
+  imageUrl(imagePath: string | null | undefined): string {
+    if (typeof imagePath !== 'string' || !imagePath.trim()) return '';
+
+    try {
+      const apiOrigin = new URL(environment.apiBaseUrl).origin;
+      const resolved = new URL(imagePath.trim().replace(/\\/g, '/'), `${apiOrigin}/`);
+
+      // Only allow web URLs for remote images.
+      return resolved.protocol === 'http:' || resolved.protocol === 'https:'
+        ? resolved.toString()
+        : '';
+    } catch {
+      return '';
     }
   }
 
