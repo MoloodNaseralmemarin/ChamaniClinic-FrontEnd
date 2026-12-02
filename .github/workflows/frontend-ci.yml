@@ -37,6 +37,11 @@ jobs:
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
         run: |
-          printf '#!/usr/bin/env bash\nexec "%s" --no-sandbox --disable-dev-shm-usage "$@"\n' "$CHROME_BIN" > /tmp/chrome-no-sandbox
-          chmod +x /tmp/chrome-no-sandbox
-          CHROME_BIN=/tmp/chrome-no-sandbox npm test -- --watch=false --browsers=ChromeHeadless
+          export REAL_CHROME_BIN="$CHROME_BIN"
+          cat > "$RUNNER_TEMP/chrome-no-sandbox" <<'EOF'
+          #!/usr/bin/env bash
+          exec "$REAL_CHROME_BIN" --no-sandbox --disable-dev-shm-usage "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/chrome-no-sandbox"
+          export CHROME_BIN="$RUNNER_TEMP/chrome-no-sandbox"
+          npm test -- --watch=false --browsers=ChromeHeadless
