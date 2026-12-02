@@ -20,18 +20,20 @@ export class BlogData {
     return this.http.get<BlogDto>(`${this.apiUrl}/${id}`);
   }
 
-  /**
-   * Resolve API image paths consistently for list, detail and SEO metadata.
-   * Absolute URLs are preserved; relative paths are served from the API host root.
-   */
+  /** Resolve relative and absolute API image paths consistently across the site. */
   resolveImageUrl(imageUrl: string | null | undefined): string {
     const value = imageUrl?.trim();
-    if (!value) return '/images/blog-placeholder.webp';
+    if (!value) return '/images/img.jpg';
 
     try {
-      return new URL(value, `${this.assetOrigin}/`).toString();
+      const resolved = new URL(value, `${this.assetOrigin}/`);
+      // Development URLs must not leak into production HTML/metadata.
+      if (resolved.hostname === 'localhost' || resolved.hostname === '127.0.0.1') {
+        return new URL(`${resolved.pathname}${resolved.search}`, `${this.assetOrigin}/`).toString();
+      }
+      return resolved.toString();
     } catch {
-      return '/images/blog-placeholder.webp';
+      return '/images/img.jpg';
     }
   }
 }
