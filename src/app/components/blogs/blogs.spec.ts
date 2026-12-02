@@ -1,3 +1,4 @@
+import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { BlogData } from '../../services/blog-data';
@@ -10,7 +11,7 @@ describe('Blogs', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Blogs],
-      providers: [{
+      providers: [provideZonelessChangeDetection(), {
         provide: BlogData,
         useValue: { getPaged: () => of({ items: [], page: 1, pageSize: 3, totalCount: 0, totalPages: 0 }) }
       }]
