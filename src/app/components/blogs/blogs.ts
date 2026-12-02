@@ -16,7 +16,7 @@ export class Blogs implements OnInit {
   readonly loading = signal(false);
   readonly errorMessage = signal('');
 
-  constructor(private readonly blogData: BlogData) {}
+  constructor(readonly blogData: BlogData) {}
 
   ngOnInit(): void {
     this.loading.set(true);
