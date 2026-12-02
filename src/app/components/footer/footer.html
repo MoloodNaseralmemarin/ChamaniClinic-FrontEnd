@@ -1,18 +1,19 @@
-<footer class="site-footer" id="contact">
+<footer class="site-footer" id="contact" *ngIf="siteSettings.settings() as site">
   <div class="container">
     <div class="row g-4">
       <div class="col-12 col-md-5">
-        <h2>کلینیک ارتوز و پروتز دکتر وحید چمنی</h2>
+        <h2>{{ site.clinicName }}</h2>
         <p>خدمات تخصصی ارتوز و پروتز با ارزیابی و طراحی متناسب با نیاز هر مراجعه‌کننده در همدان.</p>
+        <a class="instagram-link" [href]="site.instagramUrl" target="_blank" rel="noopener noreferrer" aria-label="صفحه اینستاگرام کلینیک">
+          <i class="fab fa-instagram" aria-hidden="true"></i> اینستاگرام کلینیک
+        </a>
       </div>
 
       <div class="col-12 col-md-5">
         <h3>نشانی و راه‌های ارتباطی</h3>
-        <address>
-          همدان، خیابان خواجه رشید، انتهای کوچه نیشکر، ساختمان پزشکان صفا، طبقه همکف، کوچه هواپیمایی
-        </address>
-        <a class="footer-contact-link" href="tel:+988132515680" dir="ltr">۰۸۱۳۲۵۱۵۶۸۰</a>
-        <a class="footer-contact-link" href="tel:+989183180195" dir="ltr">۰۹۱۸۳۱۸۰۱۹۵</a>
+        <address>{{ site.address }}</address>
+        <a class="footer-contact-link" [href]="'tel:' + site.phoneNumber" dir="ltr">{{ site.phoneNumber }}</a>
+        <p class="reception-schedule">{{ site.receptionSchedule }}</p>
         <a class="footer-map-link" href="https://www.google.com/maps/search/?api=1&query=کلینیک+ارتوز+و+پروتز+دکتر+وحید+چمنی+همدان" target="_blank" rel="noopener noreferrer">
           مشاهده نشانی روی نقشه
         </a>
@@ -21,17 +22,21 @@
       <div class="col-12 col-md-2">
         <h3>دسترسی سریع</h3>
         <ul class="footer-nav">
-          <li><a href="#home">صفحه اصلی</a></li>
-          <li><a href="#services">خدمات تخصصی</a></li>
-          <li><a href="#about">درباره پزشک</a></li>
-          <li><a href="#certificate">گواهی‌نامه‌ها</a></li>
-          <li><a href="#blog">مقالات</a></li>
+          <li><a href="/#home">صفحه اصلی</a></li>
+          <li><a href="/#services">خدمات تخصصی</a></li>
+          <li><a href="/#about">درباره پزشک</a></li>
+          <li><a href="/#image-gallery">گالری تصاویر</a></li>
+          <li><a href="/#blog">مقالات</a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
       <p>تمام حقوق مادی و معنوی این وب‌سایت متعلق به دکتر وحید چمنی است.</p>
+      <a class="footer-credit" [href]="site.attributionUrl" target="_blank" rel="noopener noreferrer">
+        <img [src]="site.footerImageUrl" alt="" loading="lazy">
+        <span>{{ site.attributionText }}</span>
+      </a>
     </div>
   </div>
 </footer>

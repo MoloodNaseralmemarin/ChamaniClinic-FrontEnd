@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - fix/backend-api-compatibility
+      - feat/image-gallery-seo-site-settings
   pull_request:
     branches:
       - main

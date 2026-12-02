@@ -1,0 +1,36 @@
+<section class="gallery-section py-5" aria-labelledby="gallery-title" id="image-gallery">
+  <div class="container">
+    <div class="section-heading text-center">
+      <p class="section-eyebrow">تصاویر کلینیک</p>
+      <h2 id="gallery-title" class="section-title">گالری تصاویر</h2>
+    </div>
+
+    <div class="swiper imageGallerySwiper" *ngIf="images().length > 0">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide" *ngFor="let item of images(); let i = index">
+          <button type="button" class="gallery-image-button" (click)="openModal(i)" [attr.aria-label]="'نمایش تصویر ' + item.title">
+            <img [src]="imageUrl(item.url)" [alt]="item.title" loading="lazy" decoding="async">
+          </button>
+          <p class="gallery-image-title">{{ item.title }}</p>
+        </div>
+      </div>
+      <div class="swiper-button-next gallery-next" aria-label="تصویر بعدی"></div>
+      <div class="swiper-button-prev gallery-prev" aria-label="تصویر قبلی"></div>
+      <div class="gallery-pagination"></div>
+    </div>
+
+    <p *ngIf="images().length === 0" class="content-state" role="status">تصویری برای نمایش در گالری ثبت نشده است.</p>
+
+    <div class="modal fade" id="galleryImageModal" tabindex="-1" aria-labelledby="gallery-modal-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content bg-transparent border-0">
+          <div class="modal-body p-0">
+            <h3 id="gallery-modal-title" class="visually-hidden">{{ currentTitle() }}</h3>
+            <img [src]="imageUrl(currentImage())" class="img-fluid w-100" [alt]="currentTitle()">
+          </div>
+          <button type="button" class="btn-close position-absolute top-0 end-0 m-3 bg-white" data-bs-dismiss="modal" aria-label="بستن تصویر"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

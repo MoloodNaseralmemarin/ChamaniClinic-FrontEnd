@@ -1,13 +1,11 @@
 <header class="site-header sticky-top">
   <div class="container">
     <div class="header-top">
-      <a class="brand" href="#home" aria-label="صفحه اصلی کلینیک ارتوز و پروتز دکتر وحید چمنی">
-        <img src="/images/logo.jpg" alt="کلینیک ارتوز و پروتز دکتر وحید چمنی" width="160" height="60">
+      <a class="brand" href="/#home" aria-label="صفحه اصلی کلینیک ارتوز و پروتز دکتر وحید چمنی">
+        <img [src]="siteSettings.settings()?.logoUrl || '/images/logo.jpg'" alt="کلینیک ارتوز و پروتز دکتر وحید چمنی" width="180" height="60">
       </a>
-
-      <div class="header-contact" aria-label="شماره‌های تماس کلینیک">
-        <a href="tel:+988132515680" dir="ltr">۰۸۱۳۲۵۱۵۶۸۰</a>
-        <a href="tel:+989183180195" dir="ltr">۰۹۱۸۳۱۸۰۱۹۵</a>
+      <div class="header-contact" aria-label="شماره تماس کلینیک" *ngIf="siteSettings.settings() as site">
+        <a [href]="'tel:' + site.phoneNumber" dir="ltr">{{ site.phoneNumber }}</a>
       </div>
     </div>
 
@@ -19,12 +17,12 @@
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
           <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-            <li class="nav-item"><a class="nav-link" href="#home">صفحه اصلی</a></li>
-            <li class="nav-item"><a class="nav-link" href="#services">خدمات تخصصی</a></li>
-            <li class="nav-item"><a class="nav-link" href="#about">درباره دکتر چمنی</a></li>
-            <li class="nav-item"><a class="nav-link" href="#certificate">مدارک و گواهی‌نامه‌ها</a></li>
-            <li class="nav-item"><a class="nav-link" href="#blog">مقالات</a></li>
-            <li class="nav-item"><a class="nav-link" href="#contact">تماس و نشانی</a></li>
+            <li class="nav-item"><a class="nav-link" href="/#home">صفحه اصلی</a></li>
+            <li class="nav-item"><a class="nav-link" href="/#services">خدمات تخصصی</a></li>
+            <li class="nav-item"><a class="nav-link" href="/#about">درباره دکتر چمنی</a></li>
+            <li class="nav-item"><a class="nav-link" href="/#image-gallery">گالری تصاویر</a></li>
+            <li class="nav-item"><a class="nav-link" href="/#blog">مقالات</a></li>
+            <li class="nav-item"><a class="nav-link" href="/#contact">تماس و نشانی</a></li>
           </ul>
         </div>
       </div>

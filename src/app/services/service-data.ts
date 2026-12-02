@@ -13,4 +13,8 @@ export class ServiceData {
   getServices(): Observable<ServiceDto[]> {
     return this.http.get<ServiceDto[]>(this.apiUrl);
   }
+
+  getById(id: number): Observable<ServiceDto> {
+    return this.http.get<ServiceDto>(`${this.apiUrl}/${id}`);
+  }
 }

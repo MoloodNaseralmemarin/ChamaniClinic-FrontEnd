@@ -1,17 +1,17 @@
-import { Component } from '@angular/core';
-import { About } from './components/about/about';
-import { Banner } from './components/banner/banner';
-import { Blogs } from './components/blogs/blogs';
-import { Certificate } from './components/certificate/certificate';
+import { Component, OnInit } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { Footer } from './components/footer/footer';
 import { Header } from './components/header/header';
-import { OurServices } from './components/our-services/our-services';
+import { SiteSettingsData } from './services/site-settings-data';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [Header, Banner, OurServices, About, Certificate, Blogs, Footer],
+  imports: [Header, Footer, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
-export class App {}
+export class App implements OnInit {
+  constructor(private readonly siteSettings: SiteSettingsData) {}
+  ngOnInit(): void { this.siteSettings.load(); }
+}
