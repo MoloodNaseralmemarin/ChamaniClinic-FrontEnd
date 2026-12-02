@@ -3,6 +3,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BlogDto } from '../../models/api.models';
 import { BlogData } from '../../services/blog-data';
+import { resolveAssetUrl } from '../../utils/asset-url';
 
 @Component({
   selector: 'app-blogs',
@@ -17,6 +18,10 @@ export class Blogs implements OnInit {
   readonly errorMessage = signal('');
 
   constructor(private readonly blogData: BlogData) {}
+
+  resolveAssetUrl(value: string | null | undefined): string {
+    return resolveAssetUrl(value);
+  }
 
   ngOnInit(): void {
     this.loading.set(true);
