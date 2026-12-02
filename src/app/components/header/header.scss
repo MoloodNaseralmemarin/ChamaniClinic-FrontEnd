@@ -1,14 +1,150 @@
-.site-header { background: #102a43; color: #fff; box-shadow: 0 8px 24px rgba(16,42,67,.12); }
-.header-top { min-height: 82px; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-block:.65rem; }
-.brand { display:inline-flex; align-items:center; min-width:0; }
-.brand img { display:block; max-width:min(100%,180px); max-height:64px; height:auto; object-fit:contain; border-radius:.35rem; }
-.header-contact { display:flex; justify-content:flex-end; gap:.65rem 1.25rem; }
-.header-contact a { color:#fff; text-decoration:none; font-size:.95rem; font-weight:600; white-space:nowrap; }
-.header-contact a:hover,.header-contact a:focus-visible { color:#8fe3d2; }
-.site-nav { min-height:52px; padding-block:.35rem; background:#fff; border-radius:.8rem .8rem 0 0; }
-.site-nav .navbar-nav { gap:.25rem; }
-.site-nav .nav-link { color:#263f56; font-weight:600; padding:.65rem .9rem; border-radius:.55rem; transition:color 160ms ease,background-color 160ms ease; }
-.site-nav .nav-link:hover,.site-nav .nav-link:focus-visible { color:#087f75; background:#e8f6f3; }
-.site-nav .navbar-toggler { margin-inline-start:.75rem; border-color:#b7c8d6; }
-@media(max-width:991.98px) { .site-nav { border-radius:.8rem; } .site-nav .navbar-nav { padding-block:.5rem; } }
-@media(max-width:575.98px) { .header-top { min-height:70px; } .brand img { max-width:130px; max-height:52px; } .header-contact a { font-size:.82rem; } }
+.site-header {
+  background: #102a43;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(16, 42, 67, 0.12);
+}
+
+.header-top {
+  min-height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: 0.8rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.brand img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 250px);
+  max-height: 82px;
+  height: auto;
+  object-fit: contain;
+}
+
+.header-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.header-contact__label {
+  color: #dce8ee;
+  font-size: 0.78rem;
+}
+
+.header-contact a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border: 1px solid rgba(143, 227, 210, 0.48);
+  border-radius: 999px;
+  background: rgba(143, 227, 210, 0.12);
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.header-contact a i {
+  color: #8fe3d2;
+  font-size: 0.95rem;
+}
+
+.header-contact a:hover,
+.header-contact a:focus-visible {
+  color: #fff;
+  background: rgba(143, 227, 210, 0.22);
+  border-color: #8fe3d2;
+  transform: translateY(-1px);
+}
+
+.site-nav {
+  min-height: 52px;
+  padding-block: 0.35rem;
+  background: #fff;
+  border-radius: 0.8rem 0.8rem 0 0;
+}
+
+.site-nav .navbar-nav {
+  gap: 0.25rem;
+}
+
+.site-nav .nav-link {
+  color: #263f56;
+  font-weight: 600;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.55rem;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus-visible {
+  color: #087f75;
+  background: #e8f6f3;
+}
+
+.site-nav .navbar-toggler {
+  margin-inline-start: 0.75rem;
+  border-color: #b7c8d6;
+}
+
+@media (max-width: 991.98px) {
+  .site-nav {
+    border-radius: 0.8rem;
+  }
+
+  .site-nav .navbar-nav {
+    padding-block: 0.5rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .header-top {
+    min-height: 78px;
+    gap: 0.65rem;
+  }
+
+  .brand img {
+    max-width: 175px;
+    max-height: 62px;
+  }
+
+  .header-contact {
+    gap: 0.2rem;
+  }
+
+  .header-contact__label {
+    font-size: 0.65rem;
+  }
+
+  .header-contact a {
+    min-height: 38px;
+    gap: 0.4rem;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand img {
+    max-width: 145px;
+  }
+
+  .header-contact__label {
+    display: none;
+  }
+}
