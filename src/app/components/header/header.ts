@@ -13,7 +13,7 @@ import { resolveAssetUrl } from '../../utils/asset-url';
 export class Header {
   constructor(readonly siteSettings: SiteSettingsData) { this.siteSettings.load(); }
 
-  resolveAssetUrl(value: string | null | undefined): string {
+  public resolveAssetUrl(value: string | null | undefined): string {
     return resolveAssetUrl(value);
   }
 }
