@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - fix/backend-api-compatibility
+      - feat/image-gallery-seo-site-settings
   pull_request:
     branches:
       - main
@@ -35,4 +36,7 @@ jobs:
       - name: Run unit tests
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
-        run: npm test -- --watch=false --browsers=ChromeHeadless
+        run: |
+          printf '#!/usr/bin/env bash\nexec "%s" --no-sandbox --disable-dev-shm-usage "$@"\n' "$CHROME_BIN" > /tmp/chrome-no-sandbox
+          chmod +x /tmp/chrome-no-sandbox
+          CHROME_BIN=/tmp/chrome-no-sandbox npm test -- --watch=false --browsers=ChromeHeadless
