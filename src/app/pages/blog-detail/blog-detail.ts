@@ -20,7 +20,7 @@ export class BlogDetail implements OnInit {
 
   constructor(
     private readonly route: ActivatedRoute,
-    private readonly blogData: BlogData,
+    readonly blogData: BlogData,
     private readonly title: Title,
     private readonly meta: Meta,
     @Inject(DOCUMENT) private readonly document: Document
@@ -43,12 +43,13 @@ export class BlogDetail implements OnInit {
 
   private updateSeo(blog: BlogDto): void {
     const description = (blog.shortDescription || blog.title).replace(/<[^>]*>/g, '').slice(0, 155);
+    const imageUrl = this.blogData.resolveImageUrl(blog.imageUrl);
     this.title.setTitle(`${blog.title} | مقالات دکتر وحید چمنی`);
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ property: 'og:type', content: 'article' });
     this.meta.updateTag({ property: 'og:title', content: blog.title });
     this.meta.updateTag({ property: 'og:description', content: description });
-    this.meta.updateTag({ property: 'og:image', content: blog.imageUrl });
+    this.meta.updateTag({ property: 'og:image', content: imageUrl });
     const path = `/blogs/${blog.id}/${this.slugify(blog.title)}`;
     const canonical = `https://dr-vahidchamani.ir${path}`;
     let link = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
@@ -60,7 +61,7 @@ export class BlogDetail implements OnInit {
     script.type = 'application/ld+json';
     script.textContent = JSON.stringify({
       '@context': 'https://schema.org', '@type': 'BlogPosting',
-      headline: blog.title, description, image: blog.imageUrl,
+      headline: blog.title, description, image: imageUrl,
       datePublished: blog.createdDate, mainEntityOfPage: canonical
     });
     this.document.head.appendChild(script);
