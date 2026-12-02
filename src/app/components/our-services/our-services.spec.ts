@@ -1,3 +1,4 @@
+import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { ServiceData } from '../../services/service-data';
@@ -10,7 +11,7 @@ describe('OurServices', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [OurServices],
-      providers: [{ provide: ServiceData, useValue: { getServices: () => of([]) } }]
+      providers: [provideZonelessChangeDetection(), { provide: ServiceData, useValue: { getServices: () => of([]) } }]
     }).compileComponents();
     fixture = TestBed.createComponent(OurServices);
     component = fixture.componentInstance;
