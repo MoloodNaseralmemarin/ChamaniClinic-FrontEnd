@@ -3,8 +3,11 @@
     <div class="header-top">
       <a class="brand" href="/#home" aria-label="صفحه اصلی کلینیک ارتوز و پروتز دکتر وحید چمنی">
         <img
-          [src]="siteSettings.settings()?.logoUrl || '/images/logo.jpg'"
+          [src]="resolveAssetUrl(siteSettings.settings()?.logoUrl) || '/images/logo.jpg'"
           alt="کلینیک ارتوز و پروتز دکتر وحید چمنی"
+          width="250"
+          height="80"
+          fetchpriority="high"
         />
       </a>
       <div
@@ -12,7 +15,11 @@
         aria-label="شماره تماس کلینیک"
         *ngIf="siteSettings.settings() as site"
       >
-        <a [href]="'tel:' + site.phoneNumber" dir="ltr">{{ site.phoneNumber }}</a>
+        <span class="header-contact__label">برای دریافت نوبت و مشاوره</span>
+        <a [href]="'tel:' + site.phoneNumber" dir="ltr">
+          <i class="fas fa-phone-alt" aria-hidden="true"></i>
+          <span>{{ site.phoneNumber }}</span>
+        </a>
       </div>
     </div>
 
