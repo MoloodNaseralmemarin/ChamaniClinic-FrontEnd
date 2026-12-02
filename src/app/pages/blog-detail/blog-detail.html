@@ -4,10 +4,20 @@
     مقاله موردنظر پیدا نشد. <a routerLink="/">بازگشت به صفحه اصلی</a>
   </section>
   <article *ngIf="blog() as item" class="detail-article">
-    <nav aria-label="مسیر صفحه" class="mb-3"><a routerLink="/">صفحه اصلی</a> / <a routerLink="/" fragment="blog">مقالات</a></nav>
+    <nav aria-label="مسیر صفحه" class="mb-3">
+      <a routerLink="/">صفحه اصلی</a> / <a routerLink="/" fragment="blog">مقالات</a>
+    </nav>
     <h1 class="mb-3">{{ item.title }}</h1>
     <time class="text-muted" [attr.datetime]="item.createdDate">{{ item.createdDate | date:'yyyy/MM/dd' }}</time>
-    <img *ngIf="item.imageUrl" [src]="item.imageUrl.startsWith('http') ? item.imageUrl : '/images/' + item.imageUrl" [alt]="item.title" class="img-fluid rounded my-4 detail-image">
+    <img
+      *ngIf="item.imageUrl"
+      [src]="blogData.resolveImageUrl(item.imageUrl)"
+      [alt]="item.title"
+      class="img-fluid rounded my-4 detail-image"
+      width="1200"
+      height="675"
+      decoding="async"
+    >
     <div class="detail-content" [innerHTML]="item.fullDescription"></div>
   </article>
 </main>
