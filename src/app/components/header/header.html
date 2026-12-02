@@ -16,7 +16,7 @@
         aria-label="اطلاعات تماس کلینیک"
         *ngIf="siteSettings.settings() as site"
       >
-        <span class="header-contact__label">برای دریافت نوبت و مشاوره</span>
+        <span class="header-contact__label">برای دریافت نوبت</span>
         <a [href]="'tel:' + site.phoneNumber" dir="ltr">
           <i class="fas fa-phone-alt" aria-hidden="true"></i>
           <span>{{ site.phoneNumber }}</span>
