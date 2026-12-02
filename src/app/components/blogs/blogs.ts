@@ -8,7 +8,7 @@ import { BlogData } from '../../services/blog-data';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './blogs.html',
-  styleUrl: './blogs.scss'
+  styleUrl: './blogs.scss',
 })
 export class Blogs implements OnInit {
   readonly blogs = signal<BlogDto[]>([]);

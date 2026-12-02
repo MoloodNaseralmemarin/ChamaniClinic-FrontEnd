@@ -4,20 +4,20 @@ import { CertificateData } from '../../services/certificate-data';
 import Swiper from 'swiper';
 import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 
-declare var bootstrap: any;
+declare const bootstrap: any;
 
 @Component({
   selector: 'app-certificate',
   standalone: true,
   imports: [CommonModule],
   templateUrl: './certificate.html',
-  styleUrls: ['./certificate.scss']
+  styleUrls: ['./certificate.scss'],
 })
 export class Certificate implements OnInit, AfterViewInit, OnDestroy {
-  images = signal<string[]>([]);
-  currentImage = signal('');
-  modal: any;
-  swiper?: Swiper;
+  readonly images = signal<string[]>([]);
+  readonly currentImage = signal('');
+  private modal: any;
+  private swiper?: Swiper;
 
   constructor(
     private readonly certificateData: CertificateData,
@@ -27,7 +27,7 @@ export class Certificate implements OnInit, AfterViewInit, OnDestroy {
   ngOnInit(): void {
     this.certificateData.getAll().subscribe({
       next: data => {
-        this.images.set(data.map(item => item.imageUrl));
+        this.images.set(Array.isArray(data) ? data.map(item => item?.imageUrl).filter(Boolean) : []);
         this.initSwiper();
       },
       error: err => console.error('خطا در دریافت گواهی‌نامه‌ها:', err)

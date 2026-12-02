@@ -1,22 +1,36 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
 import { ServiceData } from '../../services/service-data';
-import { CommonModule } from '@angular/common';
+
+interface ClinicService {
+  title: string;
+  description: string;
+}
 
 @Component({
   selector: 'app-our-services',
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './our-services.html',
-  styleUrl: './our-services.scss'
+  styleUrl: './our-services.scss',
 })
 export class OurServices implements OnInit {
-  services = signal<any[]>([]);
+  readonly services = signal<ClinicService[]>([]);
+  readonly loading = signal(true);
+  readonly hasError = signal(false);
 
-  constructor(private serviceData: ServiceData) {}
+  constructor(private readonly serviceData: ServiceData) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.serviceData.getServices().subscribe({
-      next: data => this.services.set(data),
-      error: err => console.error('خطا در دریافت خدمات:', err)
+      next: (data: ClinicService[] | null) => {
+        this.services.set(Array.isArray(data) ? data.filter(item => item?.title && item?.description) : []);
+        this.loading.set(false);
+      },
+      error: () => {
+        this.hasError.set(true);
+        this.loading.set(false);
+      },
     });
   }
 }
