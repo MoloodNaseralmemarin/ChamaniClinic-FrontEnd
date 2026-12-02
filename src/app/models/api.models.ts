@@ -7,12 +7,30 @@ export interface BlogDto {
   imageUrl: string;
 }
 
-export interface CertificateDto {
+export interface ImageGalleryDto {
+  id: number;
   imageUrl: string;
   title: string;
 }
 
+export interface SiteSettingsDto {
+  clinicName: string;
+  phoneNumber: string;
+  address: string;
+  instagramUrl: string;
+  receptionSchedule: string;
+  logoUrl: string;
+  footerImageUrl: string;
+  attributionText: string;
+  attributionUrl: string;
+  heroDesktopImageUrl: string;
+  heroMobileImageUrl: string;
+  doctorDesktopImageUrl: string;
+  doctorMobileImageUrl: string;
+}
+
 export interface ServiceDto {
+  id: number;
   title: string;
   description: string;
 }

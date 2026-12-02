@@ -7,14 +7,10 @@ import { BlogDto, PagedResult } from '../models/api.models';
 @Injectable({ providedIn: 'root' })
 export class BlogData {
   private readonly apiUrl = `${environment.apiBaseUrl}/Blogs`;
-
   constructor(private readonly http: HttpClient) {}
 
   getPaged(page = 1, pageSize = 6): Observable<PagedResult<BlogDto>> {
-    const params = new HttpParams()
-      .set('page', page)
-      .set('pageSize', pageSize);
-
+    const params = new HttpParams().set('page', page).set('pageSize', pageSize);
     return this.http.get<PagedResult<BlogDto>>(`${this.apiUrl}/paged`, { params });
   }
 

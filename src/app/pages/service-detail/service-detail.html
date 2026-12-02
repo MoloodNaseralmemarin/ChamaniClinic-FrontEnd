@@ -1,0 +1,12 @@
+<main class="container py-5" id="main-content">
+  <p *ngIf="loading()" role="status">در حال دریافت اطلاعات خدمت...</p>
+  <section *ngIf="notFound()" class="content-state" role="alert">
+    خدمت موردنظر پیدا نشد. <a routerLink="/">بازگشت به صفحه اصلی</a>
+  </section>
+  <article *ngIf="service() as item" class="detail-article">
+    <nav aria-label="مسیر صفحه" class="mb-3"><a routerLink="/">صفحه اصلی</a> / <a routerLink="/" fragment="services">خدمات تخصصی</a></nav>
+    <h1 class="mb-4">{{ item.title }}</h1>
+    <div class="detail-content" [innerHTML]="item.description"></div>
+    <a class="btn btn-primary mt-4" routerLink="/" fragment="contact">تماس با کلینیک</a>
+  </article>
+</main>
