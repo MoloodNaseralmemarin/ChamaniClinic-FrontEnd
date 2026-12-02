@@ -7,13 +7,14 @@
   background: #0d273d;
 }
 
-/* The responsive picture is a decorative, full-size footer background. */
+/* Keep the image above the footer's solid background and below its content. */
 .site-footer__background {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   display: block;
   overflow: hidden;
+  pointer-events: none;
 }
 
 .site-footer__background::after {
@@ -22,7 +23,7 @@
   content: "";
   background: linear-gradient(
     110deg,
-    rgba(13, 39, 61, 0.86),
+    rgba(13, 39, 61, 0.88),
     rgba(17, 61, 76, 0.78)
   );
 }
@@ -61,7 +62,9 @@
 .footer-contact-link,
 .footer-map-link,
 .instagram-link {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
   width: fit-content;
   margin-top: 0.55rem;
   color: #fff;
