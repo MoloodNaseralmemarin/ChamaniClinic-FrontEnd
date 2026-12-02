@@ -3,16 +3,22 @@
     <div class="section-heading text-center">
       <p class="section-eyebrow">خدمات کلینیک</p>
       <h2 id="services-title" class="section-title">خدمات تخصصی ارتوز و پروتز</h2>
-      <p class="section-intro">راهکارهای تخصصی برای بهبود عملکرد حرکتی و پشتیبانی از نیازهای فردی</p>
+      <p class="section-intro">
+        راهکارهای تخصصی برای بهبود عملکرد حرکتی و پشتیبانی از نیازهای فردی
+      </p>
     </div>
 
     <div class="row g-4" *ngIf="services().length; else servicesState">
       <div class="col-12 col-md-6 col-lg-4" *ngFor="let service of services(); let i = index">
         <article class="service-card h-100">
-          <span class="service-number" aria-hidden="true">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <i aria-hidden="true" class="fas fa-walking fa-2x"></i>
           <h3>{{ service.title }}</h3>
           <p class="service-summary">{{ service.description }}</p>
-          <a class="service-detail-link" [routerLink]="['/services', service.id, slugify(service.title)]" [attr.aria-label]="'مطالعه جزئیات ' + service.title">
+          <a
+            class="service-detail-link"
+            [routerLink]="['/services', service.id, slugify(service.title)]"
+            [attr.aria-label]="'مطالعه جزئیات ' + service.title"
+          >
             مشاهده جزئیات خدمت
           </a>
         </article>
@@ -21,8 +27,12 @@
 
     <ng-template #servicesState>
       <p class="content-state" role="status" *ngIf="loading()">در حال دریافت فهرست خدمات...</p>
-      <p class="content-state" role="status" *ngIf="!loading() && hasError()">دریافت اطلاعات خدمات با مشکل روبه‌رو شد. برای راهنمایی با کلینیک تماس بگیرید.</p>
-      <p class="content-state" role="status" *ngIf="!loading() && !hasError()">اطلاعات خدمات در حال حاضر برای نمایش در دسترس نیست.</p>
+      <p class="content-state" role="status" *ngIf="!loading() && hasError()">
+        دریافت اطلاعات خدمات با مشکل روبه‌رو شد. برای راهنمایی با کلینیک تماس بگیرید.
+      </p>
+      <p class="content-state" role="status" *ngIf="!loading() && !hasError()">
+        اطلاعات خدمات در حال حاضر برای نمایش در دسترس نیست.
+      </p>
     </ng-template>
   </div>
 </section>

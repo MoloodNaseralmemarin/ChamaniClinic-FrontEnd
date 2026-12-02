@@ -3,21 +3,34 @@
     <h2 id="blogs-title" class="h4 text-center mb-4">آخرین مطالب</h2>
 
     <p *ngIf="loading()" class="text-center text-muted" role="status">در حال دریافت مطالب...</p>
-    <p *ngIf="errorMessage()" class="alert alert-warning text-center" role="alert">{{ errorMessage() }}</p>
+    <p *ngIf="errorMessage()" class="alert alert-warning text-center" role="alert">
+      {{ errorMessage() }}
+    </p>
 
     <div class="row g-4" *ngIf="!loading() && blogs().length">
       <div class="col-12 col-md-6 col-lg-4" *ngFor="let blog of blogs()">
         <article class="card blog-card h-100 shadow-sm border-0">
-          <img [src]="blog.imageUrl.startsWith('http') ? blog.imageUrl : '/images/' + blog.imageUrl"
-            class="card-img-top" [alt]="blog.title" loading="lazy" decoding="async">
+          <img
+            [src]="blog.imageUrl.startsWith('http') ? blog.imageUrl : blog.imageUrl"
+            class="card-img-top"
+            [alt]="blog.title"
+            loading="lazy"
+            decoding="async"
+          />
           <div class="card-body blog-content">
             <h3 class="h5 card-title mb-2 text-dark">{{ blog.title }}</h3>
             <div class="d-flex align-items-center gap-2 small text-muted mb-2">
               <i class="fas fa-regular fa-clock" aria-hidden="true"></i>
-              <time [attr.datetime]="blog.createdDate">{{ blog.createdDate | date:'yyyy/MM/dd' }}</time>
+              <time [attr.datetime]="blog.createdDate">{{
+                blog.createdDate | date: 'yyyy/MM/dd'
+              }}</time>
             </div>
             <p class="card-text">{{ blog.shortDescription }}</p>
-            <a class="blog-detail-link" [routerLink]="['/blogs', blog.id, slugify(blog.title)]" [attr.aria-label]="'مطالعه مقاله ' + blog.title">
+            <a
+              class="blog-detail-link"
+              [routerLink]="['/blogs', blog.id, slugify(blog.title)]"
+              [attr.aria-label]="'مطالعه مقاله ' + blog.title"
+            >
               مطالعه ادامه مقاله
             </a>
           </div>
