@@ -11,9 +11,12 @@
       <div class="col-12 col-md-6 col-lg-4" *ngFor="let blog of blogs()">
         <article class="card blog-card h-100 shadow-sm border-0">
           <img
-            [src]="blog.imageUrl.startsWith('http') ? blog.imageUrl : blog.imageUrl"
+            *ngIf="blog.imageUrl"
+            [src]="resolveAssetUrl(blog.imageUrl)"
             class="card-img-top"
             [alt]="blog.title"
+            width="640"
+            height="420"
             loading="lazy"
             decoding="async"
           />
@@ -25,7 +28,8 @@
               [routerLink]="['/blogs', blog.id, slugify(blog.title)]"
               [attr.aria-label]="'مطالعه مقاله ' + blog.title"
             >
-              مطالعه ادامه مقاله
+              <span>مطالعه ادامه مقاله</span>
+              <i class="fas fa-arrow-left" aria-hidden="true"></i>
             </a>
           </div>
         </article>
