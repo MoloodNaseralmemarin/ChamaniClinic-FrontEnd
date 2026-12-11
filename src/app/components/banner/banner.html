@@ -1,7 +1,7 @@
 <section class="hero" id="home" aria-labelledby="hero-title">
   <picture class="hero-picture" *ngIf="siteSettings.settings() as site">
-    <source media="(max-width: 767px)" [srcset]="site.heroMobileImageUrl">
-    <img [src]="site.heroDesktopImageUrl" alt="" fetchpriority="high" decoding="async">
+    <source media="(max-width: 767px)" [srcset]="resolveAssetUrl(site.heroMobileImageUrl)">
+    <img [src]="resolveAssetUrl(site.heroDesktopImageUrl)" alt="" fetchpriority="high" decoding="async">
   </picture>
   <div class="hero-overlay"></div>
   <div class="container hero-content">
