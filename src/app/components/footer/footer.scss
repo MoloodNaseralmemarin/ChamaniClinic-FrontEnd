@@ -104,7 +104,9 @@
 }
 
 .footer-nav a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding-block: 0.3rem;
   color: #dce8ee;
   text-decoration: none;
@@ -112,6 +114,7 @@
 
 .footer-contact-link,
 .footer-map-link {
+  min-height: 44px;
   padding-block: 0.2rem;
 }
 
@@ -130,5 +133,6 @@
 @media (max-width: 767.98px) {
   .site-footer {
     padding-top: 2.5rem;
+    padding-bottom: 5.5rem;
   }
 }

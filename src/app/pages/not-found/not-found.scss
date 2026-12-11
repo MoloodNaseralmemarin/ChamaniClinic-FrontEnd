@@ -1,0 +1,46 @@
+.not-found-page {
+  padding: clamp(3rem, 8vw, 6rem) 0;
+  text-align: center;
+}
+
+.not-found-code {
+  margin: 0;
+  color: var(--clinic-teal-soft);
+  font-size: clamp(5rem, 18vw, 9rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  -webkit-text-stroke: 2px var(--clinic-teal);
+}
+
+.not-found-page h1 {
+  margin: 0.5rem 0 1rem;
+  color: var(--clinic-navy);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.not-found-text {
+  max-width: 34rem;
+  margin: 0 auto 1.75rem;
+  color: var(--clinic-muted);
+  line-height: 2;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.not-found-contact {
+  margin-top: 1.75rem;
+  color: var(--clinic-muted);
+}
+
+.not-found-contact a {
+  color: var(--clinic-teal);
+  font-weight: 700;
+}

@@ -1,0 +1,20 @@
+<main id="main-content" class="not-found-page">
+  <div class="container">
+    <p class="not-found-code" aria-hidden="true">۴۰۴</p>
+    <h1>صفحه‌ای که دنبالش بودید پیدا نشد</h1>
+    <p class="not-found-text">
+      شاید نشانی تغییر کرده یا اشتباه نوشته شده باشد. از راه‌های زیر می‌توانید ادامه دهید.
+    </p>
+    <div class="not-found-actions">
+      <a class="btn btn-primary" routerLink="/">بازگشت به صفحه اصلی</a>
+      <a class="btn btn-outline-primary" routerLink="/" fragment="services">مشاهده خدمات</a>
+      <a class="btn btn-outline-primary" routerLink="/" fragment="blog">مطالعه مقالات</a>
+    </div>
+    @if (siteSettings.settings(); as site) {
+      <p class="not-found-contact">
+        یا برای دریافت نوبت با ما تماس بگیرید:
+        <a [href]="'tel:' + site.phoneNumber" dir="ltr">{{ site.phoneNumber }}</a>
+      </p>
+    }
+  </div>
+</main>

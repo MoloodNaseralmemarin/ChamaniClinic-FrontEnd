@@ -22,4 +22,56 @@
     />
     <div class="detail-content" [innerHTML]="item.fullDescription"></div>
   </article>
+
+  @if (blog()) {
+    <aside class="detail-extras">
+      <section class="detail-cta" aria-labelledby="detail-cta-title">
+        <div>
+          <h2 id="detail-cta-title">برای دریافت نوبت با ما در تماس باشید</h2>
+          <p>اگر درباره این مطلب یا خدمات کلینیک سؤالی دارید، خوشحال می‌شویم راهنمایی‌تان کنیم.</p>
+        </div>
+        <div class="detail-cta__actions">
+          @if (siteSettings.settings(); as site) {
+            <a class="btn btn-primary" [href]="'tel:' + site.phoneNumber">
+              <i class="fas fa-phone-alt" aria-hidden="true"></i>
+              تماس با کلینیک
+            </a>
+            @if (site.instagramUrl) {
+              <a class="btn btn-outline-primary" [href]="site.instagramUrl" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
+                اینستاگرام
+              </a>
+            }
+          }
+          <a class="btn btn-outline-primary" routerLink="/" fragment="services">مشاهده خدمات</a>
+        </div>
+      </section>
+
+      @if (related().length) {
+        <section class="related-posts" aria-labelledby="related-title">
+          <h2 id="related-title">مقالات دیگر</h2>
+          <div class="row g-4">
+            @for (post of related(); track post.id) {
+              <div class="col-12 col-md-4">
+                <article class="related-card h-100">
+                  <a [routerLink]="['/blogs', post.id, slugify(post.title)]">
+                    <img
+                      *ngIf="post.imageUrl"
+                      [src]="resolveAssetUrl(post.imageUrl)"
+                      [alt]="post.title"
+                      width="480"
+                      height="320"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <h3>{{ post.title }}</h3>
+                  </a>
+                </article>
+              </div>
+            }
+          </div>
+        </section>
+      }
+    </aside>
+  }
 </main>

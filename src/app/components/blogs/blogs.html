@@ -1,6 +1,9 @@
 <section class="blogs-section py-5" aria-labelledby="blogs-title" id="blog">
   <div class="container">
-    <h2 id="blogs-title" class="h4 text-center mb-4">آخرین مطالب</h2>
+    <div class="section-heading text-center">
+      <p class="section-eyebrow">مقالات کلینیک</p>
+      <h2 id="blogs-title" class="section-title">آخرین مطالب</h2>
+    </div>
 
     <p *ngIf="loading()" class="text-center text-muted" role="status">در حال دریافت مطالب...</p>
     <p *ngIf="errorMessage()" class="alert alert-warning text-center" role="alert">
@@ -21,6 +24,7 @@
             decoding="async"
           />
           <div class="card-body blog-content">
+            <time class="blog-date" [attr.datetime]="blog.createdDate">{{ blog.createdDate | date:'yyyy/MM/dd' }}</time>
             <h3 class="h5 card-title mb-2 text-dark">{{ blog.title }}</h3>
             <p class="card-text">{{ blog.shortDescription }}</p>
             <a

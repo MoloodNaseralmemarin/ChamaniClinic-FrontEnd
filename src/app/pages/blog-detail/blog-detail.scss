@@ -39,3 +39,86 @@
   border-radius: 1rem;
   text-align: center;
 }
+
+.detail-extras {
+  max-width: 900px;
+  margin: 2.5rem auto 0;
+}
+
+.detail-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid var(--clinic-border);
+  border-radius: var(--clinic-radius);
+  background: var(--clinic-teal-soft);
+}
+
+.detail-cta h2 {
+  margin: 0 0 0.35rem;
+  color: var(--clinic-navy);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.detail-cta p {
+  margin: 0;
+  color: var(--clinic-muted);
+  line-height: 1.9;
+}
+
+.detail-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.related-posts {
+  margin-top: 2.5rem;
+}
+
+.related-posts h2 {
+  margin-bottom: 1.25rem;
+  color: var(--clinic-navy);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.related-card {
+  overflow: hidden;
+  border: 1px solid var(--clinic-border);
+  border-radius: var(--clinic-radius);
+  background: #fff;
+  box-shadow: var(--clinic-shadow);
+}
+
+.related-card a {
+  display: block;
+  height: 100%;
+  color: var(--clinic-navy);
+  text-decoration: none;
+}
+
+.related-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: #eaf0f3;
+}
+
+.related-card h3 {
+  margin: 0;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.related-card a:hover h3,
+.related-card a:focus-visible h3 {
+  color: var(--clinic-teal);
+}

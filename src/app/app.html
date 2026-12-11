@@ -2,3 +2,10 @@
 <app-header></app-header>
 <router-outlet></router-outlet>
 <app-footer></app-footer>
+
+@if (siteSettings.settings(); as site) {
+  <a class="mobile-call-bar" [href]="'tel:' + site.phoneNumber">
+    <i class="fas fa-phone-alt" aria-hidden="true"></i>
+    <span>تماس برای دریافت نوبت</span>
+  </a>
+}
