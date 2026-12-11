@@ -1,5 +1,5 @@
 .site-header {
-  background: #102a43;
+  background: var(--clinic-navy);
   color: #fff;
   box-shadow: 0 8px 24px rgba(16, 42, 67, 0.12);
 }
@@ -60,7 +60,7 @@
 }
 
 .header-contact a i {
-  color: #8fe3d2;
+  color: var(--clinic-accent);
   font-size: 0.95rem;
 }
 
@@ -68,7 +68,7 @@
 .header-contact a:focus-visible {
   color: #fff;
   background: rgba(143, 227, 210, 0.22);
-  border-color: #8fe3d2;
+  border-color: var(--clinic-accent);
   transform: translateY(-1px);
 }
 
@@ -84,7 +84,7 @@
 }
 
 .site-nav .nav-link {
-  color: #263f56;
+  color: var(--clinic-text);
   font-weight: 600;
   padding: 0.65rem 0.9rem;
   border-radius: 0.55rem;
@@ -93,8 +93,8 @@
 
 .site-nav .nav-link:hover,
 .site-nav .nav-link:focus-visible {
-  color: #087f75;
-  background: #e8f6f3;
+  color: var(--clinic-teal);
+  background: var(--clinic-teal-soft);
 }
 
 .site-nav .navbar-toggler {
@@ -132,7 +132,7 @@
   }
 
   .header-contact a {
-    min-height: 38px;
+    min-height: 44px;
     gap: 0.4rem;
     padding: 0.4rem 0.65rem;
     font-size: 0.78rem;

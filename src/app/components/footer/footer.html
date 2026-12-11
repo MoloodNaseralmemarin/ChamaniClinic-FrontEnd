@@ -1,18 +1,12 @@
 <footer class="site-footer" id="contact" *ngIf="siteSettings.settings() as site">
   <picture class="site-footer__background" aria-hidden="true">
-    <source
-      *ngIf="site.footerImageAvifUrl"
-      type="image/avif"
-      [srcset]="resolveAssetUrl(site.footerImageAvifUrl)"
-    />
     <img
       *ngIf="site.footerImageWebpUrl || site.footerImageUrl"
       [src]="resolveAssetUrl(site.footerImageWebpUrl || site.footerImageUrl)"
       alt=""
       width="1500"
       height="342"
-      loading="eager"
-      fetchpriority="high"
+      loading="lazy"
       decoding="async"
     />
   </picture>

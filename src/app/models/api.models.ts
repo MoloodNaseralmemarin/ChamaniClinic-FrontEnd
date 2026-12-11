@@ -22,7 +22,6 @@ export interface SiteSettingsDto {
   logoUrl: string;
   footerImageUrl: string;
   footerImageWebpUrl: string;
-  footerImageAvifUrl: string;
   attributionText: string;
   heroDesktopImageUrl: string;
   heroMobileImageUrl: string;

@@ -1,7 +1,41 @@
-.detail-article { max-width:900px; margin-inline:auto; color:#263f56; line-height:2.1; }
-.detail-article h1 { color:#102a43; font-size:clamp(1.7rem,4vw,2.5rem); font-weight:800; line-height:1.7; }
-.detail-article a { color:#087f75; }
-.detail-image { display:block; max-height:460px; width:100%; object-fit:contain; }
-.detail-content { line-height:2.2; overflow-wrap:anywhere; }
-.detail-content img { max-width:100%; height:auto; }
-.content-state { padding:2rem; background:#f5f8fa; border-radius:1rem; text-align:center; }
+.detail-article {
+  max-width: 900px;
+  margin-inline: auto;
+  color: var(--clinic-text);
+  line-height: 2.1;
+}
+
+.detail-article h1 {
+  color: var(--clinic-navy);
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.detail-article a {
+  color: var(--clinic-teal);
+}
+
+.detail-image {
+  display: block;
+  max-height: 460px;
+  width: 100%;
+  object-fit: contain;
+}
+
+.detail-content {
+  line-height: 2.2;
+  overflow-wrap: anywhere;
+}
+
+.detail-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.content-state {
+  padding: 2rem;
+  background: var(--clinic-surface);
+  border-radius: 1rem;
+  text-align: center;
+}
