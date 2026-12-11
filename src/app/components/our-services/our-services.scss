@@ -1,5 +1,28 @@
-.service-card h3 { line-height:1.8; }
-.service-card p { font-size:.96rem; }
-.service-summary { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
-.service-detail-link { display:inline-flex; margin-top:.75rem; color:#087f75; font-weight:700; text-decoration:none; }
-.service-detail-link:hover,.service-detail-link:focus-visible { text-decoration:underline; text-underline-offset:4px; }
+.service-card h3 {
+  line-height: 1.8;
+}
+
+.service-card p {
+  font-size: 0.96rem;
+}
+
+.service-summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.service-detail-link {
+  display: inline-flex;
+  margin-top: 0.75rem;
+  color: var(--clinic-teal);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.service-detail-link:hover,
+.service-detail-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

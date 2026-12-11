@@ -10,6 +10,6 @@
 .gallery-image-button img { display: block; width: 100%; height: 240px; object-fit: contain; }
 .gallery-image-title { margin: .65rem 0 0; color: #43576a; text-align: center; }
 :host ::ng-deep .imageGallerySwiper { padding: .5rem 0 2.5rem; }
-:host ::ng-deep .gallery-next, :host ::ng-deep .gallery-prev { color: #087f75; }
-:host ::ng-deep .gallery-pagination .swiper-pagination-bullet-active { background: #087f75; }
-.content-state { margin: 1.5rem auto; padding: 1.25rem; border: 1px solid #dce8ee; border-radius: .85rem; color: #43576a; background: #f5f8fa; text-align: center; }
+:host ::ng-deep .gallery-next, :host ::ng-deep .gallery-prev { color: var(--clinic-teal); }
+:host ::ng-deep .gallery-pagination .swiper-pagination-bullet-active { background: var(--clinic-teal); }
+.content-state { margin: 1.5rem auto; padding: 1.25rem; border: 1px solid #dce8ee; border-radius: .85rem; color: #43576a; background: var(--clinic-surface); text-align: center; }
