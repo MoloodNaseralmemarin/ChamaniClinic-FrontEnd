@@ -3,7 +3,7 @@ import { AfterViewInit, Component, Inject, OnDestroy, OnInit, PLATFORM_ID, signa
 import { ImageGalleryData } from '../../services/image-gallery-data';
 import { environment } from '../../../environments/environment';
 import Swiper from 'swiper';
-import { Autoplay, Navigation, Pagination } from 'swiper/modules';
+import { A11y, Autoplay, Keyboard, Navigation, Pagination } from 'swiper/modules';
 
 declare const bootstrap: any;
 
@@ -59,12 +59,23 @@ export class ImageGallery implements OnInit, AfterViewInit, OnDestroy {
     if (this.swiper) this.swiper.destroy(true, true);
     setTimeout(() => {
       this.swiper = new Swiper('.imageGallerySwiper', {
-        modules: [Navigation, Pagination, Autoplay],
+        modules: [Navigation, Pagination, Autoplay, A11y, Keyboard],
         slidesPerView: 3,
         spaceBetween: 16,
         navigation: { nextEl: '.gallery-next', prevEl: '.gallery-prev' },
-        pagination: { el: '.gallery-pagination', clickable: true },
-        autoplay: { delay: 3500, disableOnInteraction: false },
+        pagination: {
+          el: '.gallery-pagination',
+          clickable: true,
+          renderBullet: (index, className) =>
+            `<button type="button" class="${className}" aria-label="تصویر ${index + 1}"></button>`
+        },
+        a11y: {
+          prevSlideMessage: 'تصویر قبلی',
+          nextSlideMessage: 'تصویر بعدی',
+          paginationBulletMessage: 'رفتن به تصویر {{index}}'
+        },
+        keyboard: { enabled: true, onlyInViewport: true },
+        autoplay: { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true },
         breakpoints: {
           0: { slidesPerView: 1, spaceBetween: 8 },
           576: { slidesPerView: 2, spaceBetween: 12 },

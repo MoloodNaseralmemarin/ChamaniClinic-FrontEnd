@@ -31,4 +31,18 @@ export class OurServices implements OnInit {
   slugify(value: string): string {
     return value.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
   }
+
+  iconFor(title: string): string {
+    const value = (title ?? '').toLowerCase();
+    if (/نوزاد|کودک|اطفال/.test(value)) return 'fa-baby';
+    if (/کفش|کفی|کف پا|پاشنه/.test(value)) return 'fa-shoe-prints';
+    if (/پروتز/.test(value)) return 'fa-hand-holding-medical';
+    if (/ستون|فقرات|کمر|گردن/.test(value)) return 'fa-bone';
+    if (/دست|مچ|انگشت|آرنج|فوقانی/.test(value)) return 'fa-hand';
+    if (/ویلچر|صندلی چرخدار/.test(value)) return 'fa-wheelchair-move';
+    if (/عصا|واکر|کمک حرکتی/.test(value)) return 'fa-person-cane';
+    if (/جوراب|پوشش/.test(value)) return 'fa-socks';
+    if (/زانو|پا|تحتانی|راه/.test(value)) return 'fa-person-walking';
+    return 'fa-stethoscope';
+  }
 }

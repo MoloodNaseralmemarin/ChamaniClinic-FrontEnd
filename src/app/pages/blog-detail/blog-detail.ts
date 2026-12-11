@@ -5,6 +5,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { switchMap } from 'rxjs';
 import { BlogDto } from '../../models/api.models';
 import { BlogData } from '../../services/blog-data';
+import { SiteSettingsData } from '../../services/site-settings-data';
 import { resolveAssetUrl } from '../../utils/asset-url';
 
 @Component({
@@ -18,10 +19,12 @@ export class BlogDetail implements OnInit {
   readonly blog = signal<BlogDto | null>(null);
   readonly loading = signal(true);
   readonly notFound = signal(false);
+  readonly related = signal<BlogDto[]>([]);
 
   constructor(
     private readonly route: ActivatedRoute,
     private readonly blogData: BlogData,
+    readonly siteSettings: SiteSettingsData,
     private readonly title: Title,
     private readonly meta: Meta,
     @Inject(DOCUMENT) private readonly document: Document
@@ -32,6 +35,7 @@ export class BlogDetail implements OnInit {
   }
 
   ngOnInit(): void {
+    this.siteSettings.load();
     this.route.paramMap.pipe(switchMap(params => {
       const id = Number(params.get('id'));
       return Number.isInteger(id) && id > 0 ? this.blogData.getById(id) : this.blogData.getById(-1);
@@ -41,8 +45,18 @@ export class BlogDetail implements OnInit {
         this.loading.set(false);
         this.notFound.set(false);
         this.updateSeo(blog);
+        this.loadRelated(blog.id);
       },
       error: () => { this.loading.set(false); this.notFound.set(true); }
+    });
+  }
+
+  private loadRelated(currentId: number): void {
+    this.blogData.getPaged(1, 6).subscribe({
+      next: result => this.related.set(
+        (result.items ?? []).filter(item => item.id !== currentId).slice(0, 3)
+      ),
+      error: () => this.related.set([])
     });
   }
 
@@ -72,7 +86,7 @@ export class BlogDetail implements OnInit {
     this.document.head.appendChild(script);
   }
 
-  private slugify(value: string): string {
+  slugify(value: string): string {
     return value.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
   }
 }

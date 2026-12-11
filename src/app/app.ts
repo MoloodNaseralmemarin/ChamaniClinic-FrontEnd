@@ -12,6 +12,6 @@ import { SiteSettingsData } from './services/site-settings-data';
   styleUrl: './app.scss',
 })
 export class App implements OnInit {
-  constructor(private readonly siteSettings: SiteSettingsData) {}
+  constructor(readonly siteSettings: SiteSettingsData) {}
   ngOnInit(): void { this.siteSettings.load(); }
 }
