@@ -27,7 +27,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 9rem;
+  scroll-padding-top: 12rem;
   background: #fff;
 }
 
@@ -120,10 +120,28 @@ button:focus-visible {
   padding: 1.65rem;
 }
 
+.section-heading.text-center .section-title::after {
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin: 0.85rem auto 0;
+  border-radius: 999px;
+  background: var(--clinic-teal);
+  content: '';
+}
+
 .service-card:hover,
 .blog-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 18px 42px rgba(16, 42, 67, 0.12);
+}
+
+@media (hover: none) {
+  .service-card:hover,
+  .blog-card:hover {
+    transform: none;
+    box-shadow: var(--clinic-shadow);
+  }
 }
 
 .service-number {
@@ -189,6 +207,14 @@ button:focus-visible {
   text-align: center;
 }
 
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 0.7rem;
+}
+
 .btn-primary {
   --bs-btn-bg: var(--clinic-teal);
   --bs-btn-border-color: var(--clinic-teal);
@@ -207,7 +233,7 @@ button:focus-visible {
 
 @media (max-width: 767.98px) {
   html {
-    scroll-padding-top: 7rem;
+    scroll-padding-top: 9.5rem;
   }
 
   body {

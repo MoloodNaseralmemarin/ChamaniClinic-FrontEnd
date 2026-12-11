@@ -75,6 +75,19 @@
 .footer-map-link,
 .instagram-link { color: #9ce4d8; }
 
+.instagram-link {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.instagram-link i {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
 .site-footer a:hover,
 .site-footer a:focus-visible {
   color: #9ce4d8;
@@ -84,15 +97,22 @@
 
 .footer-nav {
   display: grid;
-  gap: 0.55rem;
+  gap: 0.2rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .footer-nav a {
+  display: inline-block;
+  padding-block: 0.3rem;
   color: #dce8ee;
   text-decoration: none;
+}
+
+.footer-contact-link,
+.footer-map-link {
+  padding-block: 0.2rem;
 }
 
 .footer-bottom {

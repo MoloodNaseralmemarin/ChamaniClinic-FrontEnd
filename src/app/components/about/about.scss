@@ -3,10 +3,23 @@
 }
 
 .about-image-wrap {
+  position: relative;
   overflow: hidden;
   border-radius: 1.25rem;
   background: #e7eef2;
   box-shadow: 0 18px 48px rgba(16, 42, 67, 0.12);
+}
+
+.about-badge {
+  position: absolute;
+  inset-inline-start: 1rem;
+  bottom: 1rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(16, 42, 67, 0.88);
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .about-image-wrap img {
@@ -43,12 +56,17 @@
 }
 
 .about-highlights li::before {
-  content: '';
+  content: '✓';
   position: absolute;
   inset-inline-start: 0;
-  top: 0.72rem;
-  width: 0.55rem;
-  height: 0.55rem;
+  top: 0.3rem;
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
   border-radius: 50%;
+  color: #fff;
   background: var(--clinic-teal);
+  font-size: 0.7rem;
+  font-weight: 800;
 }

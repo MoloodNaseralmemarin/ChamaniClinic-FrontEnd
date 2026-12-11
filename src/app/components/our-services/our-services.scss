@@ -13,8 +13,22 @@
   overflow: hidden;
 }
 
+.service-card > i {
+  display: inline-grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 1rem;
+  border-radius: 0.9rem;
+  color: var(--clinic-teal);
+  background: var(--clinic-teal-soft);
+  font-size: 1.35rem;
+}
+
 .service-detail-link {
   display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-top: 0.75rem;
   color: var(--clinic-teal);
   font-weight: 700;

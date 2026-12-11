@@ -12,6 +12,13 @@
   height: 220px;
   object-fit: cover;
   background: #eaf0f3;
+  transition: transform 350ms ease;
+}
+
+@media (hover: hover) {
+  .blog-card:hover .card-img-top {
+    transform: scale(1.04);
+  }
 }
 
 .blog-content {
