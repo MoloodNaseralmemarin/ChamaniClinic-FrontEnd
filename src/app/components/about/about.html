@@ -4,8 +4,8 @@
       <div class="col-lg-5">
         <div class="about-image-wrap">
           <picture *ngIf="siteSettings.settings() as site">
-            <source media="(max-width: 767px)" [srcset]="site.doctorMobileImageUrl">
-            <img [src]="site.doctorDesktopImageUrl" class="img-fluid" alt="دکتر وحید چمنی، متخصص ارتوز و پروتز" loading="lazy" decoding="async">
+            <source media="(max-width: 767px)" [srcset]="resolveAssetUrl(site.doctorMobileImageUrl)">
+            <img [src]="resolveAssetUrl(site.doctorDesktopImageUrl)" class="img-fluid" alt="دکتر وحید چمنی، متخصص ارتوز و پروتز" loading="lazy" decoding="async">
           </picture>
           <span class="about-badge">بیش از ۱۵ سال تجربه بالینی</span>
         </div>
