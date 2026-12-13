@@ -1,8 +1,9 @@
 <footer class="site-footer" id="contact" *ngIf="siteSettings.settings() as site">
   <picture class="site-footer__background" aria-hidden="true">
+    <source type="image/avif" [srcset]="srcset(footerImage(), 'avif')" sizes="100vw" />
+    <source type="image/webp" [srcset]="srcset(footerImage(), 'webp')" sizes="100vw" />
     <img
-      *ngIf="site.footerImageWebpUrl || site.footerImageUrl"
-      [src]="resolveAssetUrl(site.footerImageWebpUrl || site.footerImageUrl)"
+      [src]="footerImage()"
       alt=""
       width="1500"
       height="342"

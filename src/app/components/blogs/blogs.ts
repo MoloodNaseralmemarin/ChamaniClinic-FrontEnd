@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { BlogDto } from '../../models/api.models';
 import { BlogData } from '../../services/blog-data';
 import { resolveAssetUrl } from '../../utils/asset-url';
+import { imageSrcset } from '../../utils/responsive-image';
 
 @Component({
   selector: 'app-blogs',
@@ -21,6 +22,10 @@ export class Blogs implements OnInit {
 
   resolveAssetUrl(value: string | null | undefined): string {
     return resolveAssetUrl(value);
+  }
+
+  srcset(value: string | null | undefined): string {
+    return imageSrcset(value, 'webp');
   }
 
   ngOnInit(): void {

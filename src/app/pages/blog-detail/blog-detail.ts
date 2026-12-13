@@ -7,6 +7,7 @@ import { BlogDto } from '../../models/api.models';
 import { BlogData } from '../../services/blog-data';
 import { SiteSettingsData } from '../../services/site-settings-data';
 import { resolveAssetUrl } from '../../utils/asset-url';
+import { imageSrcset } from '../../utils/responsive-image';
 
 @Component({
   selector: 'app-blog-detail',
@@ -32,6 +33,10 @@ export class BlogDetail implements OnInit {
 
   resolveAssetUrl(value: string | null | undefined): string {
     return resolveAssetUrl(value);
+  }
+
+  srcset(value: string | null | undefined): string {
+    return imageSrcset(value, 'webp');
   }
 
   ngOnInit(): void {

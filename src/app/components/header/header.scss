@@ -29,6 +29,10 @@
   object-fit: contain;
 }
 
+.brand picture {
+  display: contents;
+}
+
 .header-contact {
   display: flex;
   flex-direction: column;
