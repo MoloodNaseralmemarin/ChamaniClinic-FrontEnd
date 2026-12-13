@@ -2,13 +2,18 @@
   <div class="container">
     <div class="header-top">
       <a class="brand" href="/#home" aria-label="صفحه اصلی کلینیک ارتوز و پروتز دکتر وحید چمنی">
-        <img
-          [src]="resolveAssetUrl(siteSettings.settings()?.logoUrl) || '/images/logo.jpg'"
-          alt="کلینیک ارتوز و پروتز دکتر وحید چمنی"
-          width="250"
-          height="80"
-          fetchpriority="high"
-        />
+        <picture>
+          <source type="image/avif" [srcset]="srcset(logoImage(), 'avif')" sizes="220px" />
+          <source type="image/webp" [srcset]="srcset(logoImage(), 'webp')" sizes="220px" />
+          <img
+            [src]="logoImage()"
+            alt="کلینیک ارتوز و پروتز دکتر وحید چمنی"
+            width="456"
+            height="110"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
       </a>
 
       <div

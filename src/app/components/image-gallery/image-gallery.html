@@ -9,7 +9,16 @@
       <div class="swiper-wrapper">
         <div class="swiper-slide" *ngFor="let item of images(); let i = index">
           <button type="button" class="gallery-image-button" (click)="openModal(i)" [attr.aria-label]="'نمایش تصویر ' + item.title">
-            <img [src]="imageUrl(item.url)" [alt]="item.title" loading="lazy" decoding="async">
+            <img
+              [src]="imageUrl(item.url)"
+              [attr.srcset]="srcset(item.url)"
+              sizes="(min-width: 992px) 30vw, (min-width: 576px) 46vw, 92vw"
+              width="400"
+              height="265"
+              [alt]="item.title"
+              loading="lazy"
+              decoding="async"
+            />
           </button>
           <p class="gallery-image-title">{{ item.title }}</p>
         </div>
@@ -26,7 +35,7 @@
         <div class="modal-content bg-transparent border-0">
           <div class="modal-body p-0">
             <h3 id="gallery-modal-title" class="visually-hidden">{{ currentTitle() }}</h3>
-            <img [src]="imageUrl(currentImage())" class="img-fluid w-100" [alt]="currentTitle()">
+            <img *ngIf="currentImage()" [src]="imageUrl(currentImage())" class="img-fluid w-100" [alt]="currentTitle()">
           </div>
           <button type="button" class="btn-close position-absolute top-0 end-0 m-3 bg-white" data-bs-dismiss="modal" aria-label="بستن تصویر"></button>
         </div>

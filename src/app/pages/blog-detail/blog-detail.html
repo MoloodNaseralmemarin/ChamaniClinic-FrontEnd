@@ -13,6 +13,8 @@
     <img
       *ngIf="item.imageUrl"
       [src]="resolveAssetUrl(item.imageUrl)"
+      [attr.srcset]="srcset(item.imageUrl)"
+      sizes="(min-width: 992px) 900px, 100vw"
       [alt]="item.title"
       width="1200"
       height="675"
@@ -58,6 +60,8 @@
                     <img
                       *ngIf="post.imageUrl"
                       [src]="resolveAssetUrl(post.imageUrl)"
+                      [attr.srcset]="srcset(post.imageUrl)"
+                      sizes="(min-width: 768px) 300px, 100vw"
                       [alt]="post.title"
                       width="480"
                       height="320"

@@ -16,6 +16,8 @@
           <img
             *ngIf="blog.imageUrl"
             [src]="resolveAssetUrl(blog.imageUrl)"
+            [attr.srcset]="srcset(blog.imageUrl)"
+            sizes="(min-width: 992px) 350px, (min-width: 576px) 50vw, 100vw"
             class="card-img-top"
             [alt]="blog.title"
             width="640"

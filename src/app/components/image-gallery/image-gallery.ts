@@ -2,6 +2,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, PLATFORM_ID, signal } from '@angular/core';
 import { ImageGalleryData } from '../../services/image-gallery-data';
 import { environment } from '../../../environments/environment';
+import { imageSrcset } from '../../utils/responsive-image';
 import Swiper from 'swiper';
 import { A11y, Autoplay, Keyboard, Navigation, Pagination } from 'swiper/modules';
 
@@ -52,6 +53,10 @@ export class ImageGallery implements OnInit, AfterViewInit, OnDestroy {
       const resolved = new URL(path.trim().replace(/\\/g, '/'), `${origin}/`);
       return resolved.protocol === 'http:' || resolved.protocol === 'https:' ? resolved.toString() : '';
     } catch { return ''; }
+  }
+
+  srcset(path: string | null | undefined): string {
+    return imageSrcset(path, 'webp');
   }
 
   private initSwiper(): void {
