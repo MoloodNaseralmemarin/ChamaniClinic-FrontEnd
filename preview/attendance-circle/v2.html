@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>دایره ثبت ورود و خروج — نسخهٔ ۲</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @font-face {
+    font-family: 'IRANSans';
+    src: url('../../public/fonts/IRANSans.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+  body { font-family: 'IRANSans', Tahoma, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  /* تیک‌مارک‌های ظریف روی لبهٔ بدنه */
+  .ticks::before {
+    content: '';
+    position: absolute; inset: 0; border-radius: 9999px;
+    background: repeating-conic-gradient(from 0deg, var(--tick) 0deg 0.5deg, transparent 0.5deg 6deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+  }
+
+  /* حلقهٔ پیشرفت */
+  .progress::before {
+    content: '';
+    position: absolute; inset: 0; border-radius: 9999px;
+    background: conic-gradient(from 0deg, var(--arc) calc(var(--p) * 1%), var(--rest) 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2.5px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2.5px));
+    filter: drop-shadow(0 0 6px var(--glow));
+  }
+
+  .digit { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
+
+  @keyframes breathe {
+    0%, 100% { opacity: .30; transform: scale(1); }
+    50%      { opacity: .70; transform: scale(1.05); }
+  }
+  .breathe { animation: breathe 3.6s ease-in-out infinite; }
+
+  @keyframes sweep {
+    from { opacity: .75; transform: scale(1); }
+    to   { opacity: 0;   transform: scale(1.18); }
+  }
+  .sweep { animation: sweep .65s ease-out forwards; }
+
+  @keyframes dot {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(248,113,113,.55); }
+    70%      { box-shadow: 0 0 0 5px rgba(248,113,113,0); }
+  }
+  .dot { animation: dot 2.2s ease-out infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .breathe, .dot, .sweep { animation: none; }
+  }
+</style>
+</head>
+<body class="bg-[#eef3f7] text-[#263f56]">
+
+<main class="mx-auto w-full max-w-6xl px-6 py-9">
+
+  <header class="mb-7 text-center">
+    <p class="mb-1 text-[12.5px] font-bold tracking-wide text-[#087f75]">نسخهٔ ۲ · اصلاح‌شده</p>
+    <h1 class="text-[23px] font-extrabold text-[#102a43]">دایرهٔ ثبت ورود و خروج</h1>
+  </header>
+
+  <section class="grid grid-cols-1 gap-5 md:grid-cols-3">
+
+    <!-- آماده -->
+    <article class="rounded-[26px] border border-[#dbe6ee] bg-white p-6 shadow-[0_10px_30px_-18px_rgba(16,42,67,0.45)]">
+      <p class="mb-6 text-center text-[12.5px] font-bold text-[#526779]">حالت آماده</p>
+
+      <div class="flex justify-center">
+        <div class="group relative grid aspect-square w-[clamp(206px,44vw,262px)] place-items-center">
+
+          <span class="breathe pointer-events-none absolute -inset-5 rounded-full bg-[radial-gradient(circle,rgba(8,127,117,0.22),transparent_66%)] blur-lg"></span>
+
+          <button type="button"
+            class="absolute inset-[10px] grid place-items-center rounded-full outline-none
+                   bg-[radial-gradient(125%_125%_at_32%_14%,#204d78_0%,#102a43_48%,#061320_100%)]
+                   shadow-[inset_0_1px_0_rgba(255,255,255,0.18),inset_0_-28px_48px_rgba(0,0,0,0.42),0_18px_40px_-18px_rgba(4,3,83,0.75)]
+                   transition-transform duration-200 ease-out group-hover:scale-[1.02] active:scale-[0.975]
+                   focus-visible:ring-4 focus-visible:ring-[#087f75]/45">
+            <span class="ticks pointer-events-none absolute inset-0 rounded-full" style="--tick: rgba(143,227,210,0.30)"></span>
+
+            <span class="relative flex flex-col items-center gap-2">
+              <svg viewBox="0 0 24 24" fill="none" class="size-6 text-[#8fe3d2]" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.5 12.5l2 2 4-4.6" />
+                <path d="M12 3.4a8.6 8.6 0 1 0 8.6 8.6" />
+                <path d="M20.6 4.3v4.2h-4.2" />
+              </svg>
+              <span class="text-[21px] font-extrabold leading-none text-white">ثبت ورود</span>
+              <span class="text-[11px] font-medium text-[#9dbdd2]">۰۸:۱۲ · شیفت صبح</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <p class="mt-6 text-center text-[11.5px] leading-relaxed text-[#6b8194]">سورمه‌ای کلینیک · تیک‌مارک فیروزه‌ای</p>
+    </article>
+
+    <!-- در حال کار -->
+    <article class="rounded-[26px] border border-[#f1d9d9] bg-white p-6 shadow-[0_10px_30px_-18px_rgba(16,42,67,0.45)]">
+      <p class="mb-6 text-center text-[12.5px] font-bold text-[#b91c1c]">پس از ثبت ورود</p>
+
+      <div class="flex justify-center">
+        <div class="group relative grid aspect-square w-[clamp(206px,44vw,262px)] place-items-center">
+
+          <span class="breathe pointer-events-none absolute -inset-5 rounded-full bg-[radial-gradient(circle,rgba(239,68,68,0.22),transparent_66%)] blur-lg"></span>
+
+          <!-- قوس پیشرفت شیفت (۱۸٪ از ۸ ساعت) -->
+          <span class="progress pointer-events-none absolute inset-[3px] rounded-full"
+                style="--p: 18; --arc: #f87171; --rest: rgba(255,255,255,0.08); --glow: rgba(248,113,113,0.6)"></span>
+
+          <button type="button"
+            class="absolute inset-[10px] grid place-items-center rounded-full outline-none
+                   bg-[radial-gradient(125%_125%_at_32%_14%,#962424_0%,#5a1313_50%,#1b0606_100%)]
+                   shadow-[inset_0_1px_0_rgba(255,255,255,0.16),inset_0_-28px_48px_rgba(0,0,0,0.46),0_18px_40px_-18px_rgba(127,29,29,0.8)]
+                   transition-transform duration-200 ease-out group-hover:scale-[1.02] active:scale-[0.975]
+                   focus-visible:ring-4 focus-visible:ring-red-500/45">
+            <span class="ticks pointer-events-none absolute inset-0 rounded-full" style="--tick: rgba(255,255,255,0.20)"></span>
+
+            <span class="relative flex flex-col items-center">
+              <span class="text-[9.5px] font-bold tracking-[0.08em] text-[#f0b4b4]">مدت حضور امروز</span>
+
+              <span class="digit mt-1.5 text-[33px] font-extrabold leading-none text-white" dir="ltr">۰۱:۲۹:۰۵</span>
+
+              <span class="my-2.5 h-px w-10 bg-white/25"></span>
+
+              <span class="flex items-center gap-1.5">
+                <svg viewBox="0 0 24 24" fill="none" class="size-[15px] text-[#fecaca]" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v6" /><path d="M18 12a6 6 0 1 1-12 0V9" /><path d="M6 12v3" />
+                </svg>
+                <span class="text-[14px] font-extrabold leading-none text-white">ثبت خروج</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <p class="mt-6 text-center text-[11.5px] leading-relaxed text-[#b91c1c]">قرمز تیره · حلقهٔ پیشرفت شیفت</p>
+    </article>
+
+    <!-- اندازه‌های کوچک -->
+    <article class="rounded-[26px] border border-[#dbe6ee] bg-white p-6 shadow-[0_10px_30px_-18px_rgba(16,42,67,0.45)]">
+      <p class="mb-6 text-center text-[12.5px] font-bold text-[#526779]">اندازه‌های کوچک</p>
+
+      <div class="flex flex-wrap items-center justify-center gap-7">
+
+        <div class="relative grid aspect-square w-[168px] place-items-center">
+          <button class="absolute inset-[8px] grid place-items-center rounded-full bg-[radial-gradient(125%_125%_at_32%_14%,#204d78_0%,#102a43_48%,#061320_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.16),inset_0_-18px_32px_rgba(0,0,0,0.42),0_12px_26px_-16px_rgba(4,3,83,0.75)]">
+            <span class="ticks pointer-events-none absolute inset-0 rounded-full" style="--tick: rgba(143,227,210,0.28)"></span>
+            <span class="relative flex flex-col items-center gap-1.5">
+              <svg viewBox="0 0 24 24" fill="none" class="size-[19px] text-[#8fe3d2]" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.5 12.5l2 2 4-4.6" /><path d="M12 3.4a8.6 8.6 0 1 0 8.6 8.6" /><path d="M20.6 4.3v4.2h-4.2" />
+              </svg>
+              <span class="text-[15.5px] font-extrabold leading-none text-white">ثبت ورود</span>
+              <span class="text-[10px] text-[#9dbdd2]">۰۸:۱۲</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="relative grid aspect-square w-[132px] place-items-center">
+          <span class="progress pointer-events-none absolute inset-[2px] rounded-full" style="--p: 18; --arc: #f87171; --rest: rgba(255,255,255,0.08); --glow: rgba(248,113,113,0.5)"></span>
+          <button class="absolute inset-[7px] grid place-items-center rounded-full bg-[radial-gradient(125%_125%_at_32%_14%,#962424_0%,#5a1313_50%,#1b0606_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-14px_26px_rgba(0,0,0,0.46),0_12px_26px_-16px_rgba(127,29,29,0.85)]">
+            <span class="ticks pointer-events-none absolute inset-0 rounded-full" style="--tick: rgba(255,255,255,0.18)"></span>
+            <span class="relative flex flex-col items-center">
+              <span class="text-[8.5px] font-bold tracking-wide text-[#f0b4b4]">مدت حضور</span>
+              <span class="digit mt-1 text-[17px] font-extrabold leading-none text-white" dir="ltr">۰۱:۲۹:۰۵</span>
+              <span class="mt-1.5 h-px w-6 bg-white/25"></span>
+              <span class="mt-1.5 flex items-center gap-1">
+                <svg viewBox="0 0 24 24" fill="none" class="size-[11px] text-[#fecaca]" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6" /><path d="M18 12a6 6 0 1 1-12 0V9" /><path d="M6 12v3" /></svg>
+                <span class="text-[10.5px] font-extrabold leading-none text-white">ثبت خروج</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <p class="mt-6 text-center text-[11.5px] leading-relaxed text-[#6b8194]">۱۶۸px دفتر · ۱۳۲px موبایل</p>
+    </article>
+
+  </section>
+
+  <section class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
+
+    <!-- داشبورد -->
+    <article class="rounded-[26px] border border-[#dbe6ee] bg-white p-6 shadow-[0_10px_30px_-18px_rgba(16,42,67,0.45)]">
+      <div class="mb-4 flex items-center justify-between">
+        <p class="text-[13px] font-bold text-[#102a43]">داخل داشبورد کارمند</p>
+        <span class="flex items-center gap-1.5 rounded-full bg-[#fdecec] px-2.5 py-1 text-[11px] font-bold text-[#b91c1c]">
+          <span class="dot size-[6px] rounded-full bg-[#ef4444]"></span> در حال کار
+        </span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 rounded-2xl bg-[#f6f9fb] p-4 ring-1 ring-[#e6eef4]">
+        <div class="text-right">
+          <p class="text-[14.5px] font-extrabold text-[#102a43]">سارا احمدی</p>
+          <p class="mt-0.5 text-[11.5px] text-[#6b8194]">منشی · شیفت صبح ۰۸:۰۰ تا ۱۶:۰۰</p>
+          <div class="mt-2.5 flex gap-2">
+            <span class="rounded-lg bg-white px-2 py-1 text-[11px] font-bold text-[#06665f] ring-1 ring-[#dbe6ee]">ورود ۰۸:۰۲</span>
+            <span class="rounded-lg bg-white px-2 py-1 text-[11px] font-bold text-[#8ca0b1] ring-1 ring-[#dbe6ee]">خروج —</span>
+          </div>
+        </div>
+
+        <div class="relative grid aspect-square w-[106px] shrink-0 place-items-center">
+          <span class="progress pointer-events-none absolute inset-[2px] rounded-full" style="--p: 18; --arc: #f87171; --rest: rgba(255,255,255,0.08); --glow: rgba(248,113,113,0.45)"></span>
+          <button class="absolute inset-[6px] grid place-items-center rounded-full bg-[radial-gradient(125%_125%_at_32%_14%,#962424_0%,#5a1313_50%,#1b0606_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-12px_22px_rgba(0,0,0,0.46)]">
+            <span class="ticks pointer-events-none absolute inset-0 rounded-full" style="--tick: rgba(255,255,255,0.16)"></span>
+            <span class="relative flex flex-col items-center gap-[3px]">
+              <span class="digit text-[14px] font-extrabold leading-none text-white" dir="ltr">۰۱:۲۹</span>
+              <span class="text-[9px] font-bold text-[#fecaca]">ثبت خروج</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- تعاملی -->
+    <article class="rounded-[26px] border border-[#dbe6ee] bg-white p-6 shadow-[0_10px_30px_-18px_rgba(16,42,67,0.45)]">
+      <div class="mb-4 flex items-center justify-between">
+        <p class="text-[13px] font-bold text-[#102a43]">آزمایش تعاملی</p>
+        <span class="rounded-full bg-[#eef3f7] px-2.5 py-1 text-[11px] font-bold text-[#526779]">کلیک کنید</span>
+      </div>
+
+      <div class="flex flex-col items-center gap-3 py-1">
+        <div class="group relative grid aspect-square w-[176px] place-items-center">
+          <span id="liveGlow" class="breathe pointer-events-none absolute -inset-4 rounded-full bg-[radial-gradient(circle,rgba(8,127,117,0.22),transparent_66%)] blur-md"></span>
+          <span id="liveProgress" class="pointer-events-none absolute inset-[3px] hidden rounded-full"></span>
+          <span id="liveSweep" class="pointer-events-none absolute inset-0 hidden rounded-full ring-2 ring-white/30"></span>
+
+          <button id="live" type="button"
+            class="absolute inset-[8px] grid place-items-center rounded-full outline-none
+                   bg-[radial-gradient(125%_125%_at_32%_14%,#204d78_0%,#102a43_48%,#061320_100%)]
+                   shadow-[inset_0_1px_0_rgba(255,255,255,0.16),inset_0_-22px_38px_rgba(0,0,0,0.42),0_14px_32px_-18px_rgba(4,3,83,0.75)]
+                   transition-transform duration-200 ease-out group-hover:scale-[1.02] active:scale-[0.975]">
+            <span id="liveTicks" class="ticks pointer-events-none absolute inset-0 rounded-full" style="--tick: rgba(143,227,210,0.30)"></span>
+
+            <span class="relative flex flex-col items-center">
+              <span id="liveCaption" class="text-[9.5px] font-bold tracking-[0.08em] text-[#9dbdd2]">شروع شیفت</span>
+              <span id="liveTimer" class="digit mt-1.5 text-[22px] font-extrabold leading-none text-white" dir="ltr">۰۸:۱۲</span>
+              <span id="liveDivider" class="my-2 hidden h-px w-8 bg-white/25"></span>
+              <span id="liveAction" class="mt-2 text-[13.5px] font-extrabold leading-none text-white">ثبت ورود</span>
+            </span>
+          </button>
+        </div>
+
+        <p id="liveNote" class="text-[11.5px] text-[#6b8194]">لمس کنید تا تایمر و حالت قرمز فعال شود.</p>
+      </div>
+    </article>
+
+  </section>
+
+</main>
+
+<script>
+  const btn = document.getElementById('live');
+  const glow = document.getElementById('liveGlow');
+  const ticks = document.getElementById('liveTicks');
+  const progress = document.getElementById('liveProgress');
+  const sweep = document.getElementById('liveSweep');
+  const caption = document.getElementById('liveCaption');
+  const timerEl = document.getElementById('liveTimer');
+  const divider = document.getElementById('liveDivider');
+  const action = document.getElementById('liveAction');
+  const note = document.getElementById('liveNote');
+
+  const toFa = (n) => String(n).padStart(2, '0').replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const clock = () => { const d = new Date(); return toFa(d.getHours()) + ':' + toFa(d.getMinutes()); };
+
+  let startedAt = null, tick = null;
+  timerEl.textContent = clock();
+
+  function render() {
+    const total = Math.floor((Date.now() - startedAt) / 1000);
+    timerEl.textContent = `${toFa(Math.floor(total / 3600))}:${toFa(Math.floor(total / 60) % 60)}:${toFa(total % 60)}`;
+  }
+
+  btn.addEventListener('click', () => {
+    const working = btn.dataset.state === 'working';
+
+    sweep.classList.remove('hidden', 'sweep');
+    void sweep.offsetWidth;
+    sweep.classList.add('sweep');
+
+    if (!working) {
+      btn.dataset.state = 'working';
+      startedAt = Date.now();
+      render();
+      tick = setInterval(render, 1000);
+
+      btn.style.background = 'radial-gradient(125% 125% at 32% 14%, #962424 0%, #5a1313 50%, #1b0606 100%)';
+      btn.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.16), inset 0 -22px 38px rgba(0,0,0,.46), 0 14px 32px -18px rgba(127,29,29,.8)';
+
+      glow.style.background = 'radial-gradient(circle, rgba(239,68,68,.22), transparent 66%)';
+      ticks.style.setProperty('--tick', 'rgba(255,255,255,0.20)');
+
+      progress.className = 'progress pointer-events-none absolute inset-[3px] rounded-full';
+      progress.style.cssText = '--p: 2; --arc: #f87171; --rest: rgba(255,255,255,0.08); --glow: rgba(248,113,113,0.6)';
+
+      caption.textContent = 'مدت حضور امروز';
+      caption.style.color = '#f0b4b4';
+      timerEl.style.fontSize = '26px';
+      divider.classList.remove('hidden');
+
+      action.textContent = 'ثبت خروج';
+      note.textContent = 'در حال کار — برای ثبت خروج دوباره لمس کنید.';
+      note.style.color = '#b91c1c';
+    } else {
+      btn.dataset.state = 'idle';
+      clearInterval(tick);
+      timerEl.textContent = clock();
+
+      btn.style.background = 'radial-gradient(125% 125% at 32% 14%, #204d78 0%, #102a43 48%, #061320 100%)';
+      btn.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.16), inset 0 -22px 38px rgba(0,0,0,.42), 0 14px 32px -18px rgba(4,3,83,.75)';
+
+      glow.style.background = 'radial-gradient(circle, rgba(8,127,117,.22), transparent 66%)';
+      ticks.style.setProperty('--tick', 'rgba(143,227,210,0.30)');
+
+      progress.className = 'pointer-events-none absolute inset-[3px] hidden rounded-full';
+
+      caption.textContent = 'شروع شیفت';
+      caption.style.color = '#9dbdd2';
+      timerEl.style.fontSize = '22px';
+      divider.classList.add('hidden');
+
+      action.textContent = 'ثبت ورود';
+      note.textContent = 'لمس کنید تا تایمر و حالت قرمز فعال شود.';
+      note.style.color = '#6b8194';
+    }
+  });
+</script>
+</body>
+</html>

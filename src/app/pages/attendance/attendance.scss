@@ -1,0 +1,33 @@
+.attendance-page {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.attendance-card {
+  width: min(100%, 420px);
+  border: 1px solid var(--clinic-border);
+  border-radius: 1.6rem;
+  box-shadow: var(--clinic-shadow);
+  background: #fff;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.attendance-title {
+  margin: 0 0 1.5rem;
+  color: var(--clinic-navy);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.attendance-circle-wrap {
+  display: grid;
+  place-items: center;
+}
+
+.attendance-placeholder {
+  color: var(--clinic-muted);
+  padding: 2rem 0;
+}

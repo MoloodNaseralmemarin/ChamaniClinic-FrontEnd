@@ -1,0 +1,20 @@
+<section class="attendance-page">
+  <div class="attendance-card">
+    <h1 class="attendance-title">ثبت ورود و خروج</h1>
+    @if (isBrowser) {
+      <div class="attendance-circle-wrap">
+        <app-attendance-circle
+          size="lg"
+          shiftLabel="شیفت صبح"
+          shiftStart="08:00"
+          shiftEnd="16:00"
+          [checkInAt]="checkInAt"
+          (checkIn)="onCheckIn($event)"
+          (checkOut)="onCheckOut()"
+        ></app-attendance-circle>
+      </div>
+    } @else {
+      <div class="attendance-placeholder">در حال بارگذاری…</div>
+    }
+  </div>
+</section>
