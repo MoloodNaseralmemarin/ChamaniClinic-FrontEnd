@@ -1,38 +1,26 @@
 .site-footer {
   position: relative;
-  isolation: isolate;
   overflow: hidden;
   padding: clamp(2.5rem, 5vw, 4rem) 0 1.25rem;
   color: #eef5f8;
-  background: #0d273d;
+  /* Base colour of the footer artwork, so there is no light flash before it paints. */
+  background: #040250;
 }
 
-/* Keep the image above the footer's solid background and below its content. */
+/* The footer artwork (footer-480/768/1200/1500) is the background. */
 .site-footer__background {
   position: absolute;
   inset: 0;
-  z-index: 0;
   display: block;
-  overflow: hidden;
   pointer-events: none;
-}
-
-.site-footer__background::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: linear-gradient(
-    110deg,
-    rgba(13, 39, 61, 0.88),
-    rgba(17, 61, 76, 0.78)
-  );
 }
 
 .site-footer__background img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* Stretch the artwork to the footer box so the edge trees stay visible at any width. */
+  object-fit: fill;
   object-position: center;
 }
 
@@ -128,6 +116,14 @@
 .footer-bottom p {
   margin: 0;
   font-size: 0.88rem;
+}
+
+@media (max-width: 767.98px) {
+  /* On tall phone footers the wide artwork would stretch into streaks; keep it cropped. */
+  .site-footer__background img {
+    object-fit: cover;
+    object-position: center top;
+  }
 }
 
 @media (max-width: 767.98px) {
