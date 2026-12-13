@@ -74,6 +74,8 @@ Disk footprint: 68 variant files, 1.59 MB (server-side only; per-page transfer i
 - Gallery modal image is now rendered only when an image is selected (`*ngIf`), removing the empty-`src` image.
 - `sizes` values derived from the actual Bootstrap column widths (about: 390/465/540 px; blog: 350 px / 50vw; gallery: 30vw / 46vw / 92vw).
 - Local fallbacks added for hero, doctor, footer and logo when the settings API is missing or empty.
+- Footer: the `images/footer/footer-{480,768,1200,1500}` artwork is the visible background (`object-fit: fill` from 768 px up so the edge trees stay in view, cropped on phones so the wide art does not streak), and the old solid colour plus the dark gradient overlay over it were removed. Only a matching `#040250` fallback colour is left.
+- `imageSet` resolves the CMS paths even when they differ from the local files: same file name in another folder (`/images/hero-background.webp` → `/images/banner/hero-background.webp`) and another format (`footer-1500.avif` → the WebP variant set).
 - `index.html`: removed the broken LCP preload; corrected og:image, twitter:image and JSON-LD image to `https://dr-vahidchamani.ir/images/banner/doctor-full.webp`; added og:image dimensions.
 
 ### Files modified
