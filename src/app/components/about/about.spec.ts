@@ -1,7 +1,5 @@
 import { provideZonelessChangeDetection } from '@angular/core';
-import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { SiteSettingsData } from '../../services/site-settings-data';
 import { About } from './about';
 
 describe('About', () => {
@@ -11,7 +9,7 @@ describe('About', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [About],
-      providers: [provideZonelessChangeDetection(), { provide: SiteSettingsData, useValue: { settings: signal(null), load: () => {} } }]
+      providers: [provideZonelessChangeDetection()]
     }).compileComponents();
     fixture = TestBed.createComponent(About);
     component = fixture.componentInstance;

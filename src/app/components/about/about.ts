@@ -1,10 +1,14 @@
 import { Component } from '@angular/core';
-import { SiteSettingsData } from '../../services/site-settings-data';
-import { resolveAssetUrl } from '../../utils/asset-url';
 import { ImageFormat, imageSrcset } from '../../utils/responsive-image';
 
-const DOCTOR_DESKTOP_FALLBACK = '/images/banner/doctor-full.webp';
-const DOCTOR_MOBILE_FALLBACK = '/images/banner/doctor-full-mobile.webp';
+/**
+ * About artwork. The responsive variants live in
+ * `public/images/optimized/about/` and are generated from `/images/img.jpg`
+ * by `tools/generate-responsive-images.py`; the manifest is keyed by that
+ * source path, so it is what `srcset()` looks up.
+ */
+const ABOUT_IMAGE_SOURCE = '/images/img.jpg';
+const ABOUT_IMAGE = '/images/optimized/about/about-1500.webp';
 
 @Component({
   selector: 'app-about',
@@ -13,21 +17,9 @@ const DOCTOR_MOBILE_FALLBACK = '/images/banner/doctor-full-mobile.webp';
   styleUrl: './about.scss'
 })
 export class About {
-  constructor(readonly siteSettings: SiteSettingsData) { this.siteSettings.load(); }
+  readonly aboutImage = ABOUT_IMAGE;
 
-  resolveAssetUrl(value: string | null | undefined): string {
-    return resolveAssetUrl(value);
-  }
-
-  doctorDesktopImage(): string {
-    return this.resolveAssetUrl(this.siteSettings.settings()?.doctorDesktopImageUrl) || DOCTOR_DESKTOP_FALLBACK;
-  }
-
-  doctorMobileImage(): string {
-    return this.resolveAssetUrl(this.siteSettings.settings()?.doctorMobileImageUrl) || DOCTOR_MOBILE_FALLBACK;
-  }
-
-  srcset(value: string | null | undefined, format: ImageFormat): string {
-    return imageSrcset(value, format);
+  srcset(format: ImageFormat): string {
+    return imageSrcset(ABOUT_IMAGE_SOURCE, format);
   }
 }
