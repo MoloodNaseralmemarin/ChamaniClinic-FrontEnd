@@ -39,6 +39,17 @@
   );
 }
 
+.hero-orthopedics {
+  position: absolute;
+  bottom: clamp(1rem, 4vw, 3rem);
+  left: clamp(1rem, 4vw, 4rem);
+  z-index: 0;
+  width: min(36vw, 470px);
+  height: auto;
+  border-radius: 1rem;
+  box-shadow: 0 18px 40px rgba(4, 3, 83, 0.45);
+}
+
 .hero-content {
   position: relative;
   z-index: 1;
@@ -81,6 +92,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.85rem;
+}
+
+@media (max-width: 991.98px) {
+  .hero-orthopedics {
+    display: none;
+  }
 }
 
 @media (max-width: 767.98px) {
