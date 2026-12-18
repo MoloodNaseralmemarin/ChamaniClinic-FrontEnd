@@ -1,0 +1,252 @@
+{
+  "desktop-1440": {
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "bodyScrollWidth": 1440,
+    "section": {
+      "x": 0,
+      "y": 237,
+      "w": 1440,
+      "h": 662
+    },
+    "sectionDocTop": 1869,
+    "sectionDocHeight": 662,
+    "media": {
+      "x": 856,
+      "y": 321,
+      "w": 512,
+      "h": 494
+    },
+    "mediaCol": {
+      "x": 832,
+      "y": 321,
+      "w": 560,
+      "h": 494
+    },
+    "content": {
+      "x": 48,
+      "y": 321,
+      "w": 784,
+      "h": 494
+    },
+    "image": {
+      "x": 886,
+      "y": 483,
+      "w": 453,
+      "h": 172
+    },
+    "imgNatural": [
+      500,
+      189
+    ],
+    "imgCurrent": "http://localhost:4300/images/optimized/about/about-768.avif",
+    "mediaHeight": "460px",
+    "badge": {
+      "x": 1134,
+      "y": 745,
+      "w": 204,
+      "h": 41
+    },
+    "cols": "wrap"
+  },
+  "laptop-1024": {
+    "innerWidth": 1024,
+    "scrollWidth": 1024,
+    "bodyScrollWidth": 1024,
+    "section": {
+      "x": 0,
+      "y": 169,
+      "w": 1024,
+      "h": 698
+    },
+    "sectionDocTop": 1819,
+    "sectionDocHeight": 698,
+    "media": {
+      "x": 618,
+      "y": 230,
+      "w": 362,
+      "h": 575
+    },
+    "mediaCol": {
+      "x": 594,
+      "y": 230,
+      "w": 410,
+      "h": 575
+    },
+    "content": {
+      "x": 20,
+      "y": 230,
+      "w": 574,
+      "h": 575
+    },
+    "image": {
+      "x": 641,
+      "y": 458,
+      "w": 317,
+      "h": 120
+    },
+    "imgNatural": [
+      359,
+      136
+    ],
+    "imgCurrent": "http://localhost:4300/images/optimized/about/about-768.avif",
+    "mediaHeight": "348.16px",
+    "badge": {
+      "x": 754,
+      "y": 742,
+      "w": 204,
+      "h": 41
+    },
+    "cols": "wrap"
+  },
+  "tablet-834": {
+    "innerWidth": 834,
+    "scrollWidth": 834,
+    "bodyScrollWidth": 834,
+    "section": {
+      "x": 0,
+      "y": 249,
+      "w": 834,
+      "h": 748
+    },
+    "sectionDocTop": 1916,
+    "sectionDocHeight": 748,
+    "media": {
+      "x": 489,
+      "y": 454,
+      "w": 276,
+      "h": 340
+    },
+    "mediaCol": {
+      "x": 477,
+      "y": 454,
+      "w": 300,
+      "h": 340
+    },
+    "content": {
+      "x": 57,
+      "y": 300,
+      "w": 420,
+      "h": 648
+    },
+    "image": {
+      "x": 507,
+      "y": 578,
+      "w": 239,
+      "h": 91
+    },
+    "imgNatural": [
+      270,
+      102
+    ],
+    "imgCurrent": "http://localhost:4300/images/optimized/about/about-768.avif",
+    "mediaHeight": "340px",
+    "badge": {
+      "x": 557,
+      "y": 736,
+      "w": 190,
+      "h": 39
+    },
+    "cols": "wrap"
+  },
+  "mobile-390": {
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "section": {
+      "x": 0,
+      "y": -9,
+      "w": 390,
+      "h": 981
+    },
+    "sectionDocTop": 3019,
+    "sectionDocHeight": 981,
+    "media": {
+      "x": 12,
+      "y": 35,
+      "w": 366,
+      "h": 204
+    },
+    "mediaCol": {
+      "x": 0,
+      "y": 35,
+      "w": 390,
+      "h": 204
+    },
+    "content": {
+      "x": 0,
+      "y": 263,
+      "w": 390,
+      "h": 666
+    },
+    "image": {
+      "x": 25,
+      "y": 48,
+      "w": 340,
+      "h": 129
+    },
+    "imgNatural": [
+      310,
+      117
+    ],
+    "imgCurrent": "http://localhost:4300/images/optimized/about/about-768.avif",
+    "mediaHeight": "0px",
+    "badge": {
+      "x": 177,
+      "y": 190,
+      "w": 189,
+      "h": 36
+    },
+    "cols": "wrap"
+  },
+  "mobile-320": {
+    "innerWidth": 320,
+    "scrollWidth": 320,
+    "bodyScrollWidth": 320,
+    "section": {
+      "x": 0,
+      "y": -100,
+      "w": 320,
+      "h": 1020
+    },
+    "sectionDocTop": 3108,
+    "sectionDocHeight": 1020,
+    "media": {
+      "x": 12,
+      "y": -56,
+      "w": 296,
+      "h": 177
+    },
+    "mediaCol": {
+      "x": 0,
+      "y": -56,
+      "w": 320,
+      "h": 177
+    },
+    "content": {
+      "x": 0,
+      "y": 145,
+      "w": 320,
+      "h": 731
+    },
+    "image": {
+      "x": 25,
+      "y": -43,
+      "w": 270,
+      "h": 103
+    },
+    "imgNatural": [
+      240,
+      90
+    ],
+    "imgCurrent": "http://localhost:4300/images/optimized/about/about-768.avif",
+    "mediaHeight": "0px",
+    "badge": {
+      "x": 107,
+      "y": 72,
+      "w": 189,
+      "h": 36
+    },
+    "cols": "wrap"
+  }
+}
