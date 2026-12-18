@@ -3,6 +3,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ServiceDto } from '../../models/api.models';
 import { ServiceData } from '../../services/service-data';
+import { slugify } from '../../utils/slug';
 
 @Component({
   selector: 'app-our-services',
@@ -29,7 +30,7 @@ export class OurServices implements OnInit {
   }
 
   slugify(value: string): string {
-    return value.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+    return slugify(value);
   }
 
   iconFor(title: string): string {

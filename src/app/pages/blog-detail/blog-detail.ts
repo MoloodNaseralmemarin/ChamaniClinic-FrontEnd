@@ -2,17 +2,19 @@ import { CommonModule, DOCUMENT } from '@angular/common';
 import { Component, Inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
-import { switchMap } from 'rxjs';
+import { of, switchMap } from 'rxjs';
 import { BlogDto } from '../../models/api.models';
+import { PersianDigitsPipe } from '../../pipes/persian-digits.pipe';
 import { BlogData } from '../../services/blog-data';
 import { SiteSettingsData } from '../../services/site-settings-data';
 import { resolveAssetUrl } from '../../utils/asset-url';
 import { imageSrcset } from '../../utils/responsive-image';
+import { slugify } from '../../utils/slug';
 
 @Component({
   selector: 'app-blog-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, PersianDigitsPipe],
   templateUrl: './blog-detail.html',
   styleUrls: ['./blog-detail.scss']
 })
@@ -43,11 +45,12 @@ export class BlogDetail implements OnInit {
     this.siteSettings.load();
     this.route.paramMap.pipe(switchMap(params => {
       const id = Number(params.get('id'));
-      return Number.isInteger(id) && id > 0 ? this.blogData.getById(id) : this.blogData.getById(-1);
+      return Number.isInteger(id) && id > 0 ? this.blogData.getById(id) : of(null);
     })).subscribe({
       next: blog => {
-        this.blog.set(blog);
         this.loading.set(false);
+        if (!blog) { this.notFound.set(true); return; }
+        this.blog.set(blog);
         this.notFound.set(false);
         this.updateSeo(blog);
         this.loadRelated(blog.id);
@@ -92,6 +95,6 @@ export class BlogDetail implements OnInit {
   }
 
   slugify(value: string): string {
-    return value.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+    return slugify(value);
   }
 }

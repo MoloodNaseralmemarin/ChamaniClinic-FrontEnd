@@ -3,13 +3,12 @@ import { Component, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BlogDto } from '../../models/api.models';
 import { BlogData } from '../../services/blog-data';
-import { resolveAssetUrl } from '../../utils/asset-url';
-import { imageSrcset } from '../../utils/responsive-image';
+import { BlogCard } from '../blog-card/blog-card';
 
 @Component({
   selector: 'app-blogs',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, BlogCard],
   templateUrl: './blogs.html',
   styleUrl: './blogs.scss',
 })
@@ -19,14 +18,6 @@ export class Blogs implements OnInit {
   readonly errorMessage = signal('');
 
   constructor(private readonly blogData: BlogData) {}
-
-  resolveAssetUrl(value: string | null | undefined): string {
-    return resolveAssetUrl(value);
-  }
-
-  srcset(value: string | null | undefined): string {
-    return imageSrcset(value, 'webp');
-  }
 
   ngOnInit(): void {
     this.loading.set(true);
@@ -38,9 +29,5 @@ export class Blogs implements OnInit {
         this.loading.set(false);
       }
     });
-  }
-
-  slugify(value: string): string {
-    return value.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
   }
 }

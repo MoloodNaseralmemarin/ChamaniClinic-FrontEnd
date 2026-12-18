@@ -9,7 +9,9 @@
       <a routerLink="/" fragment="blog">مقالات</a>
     </nav>
     <h1 class="mb-3">{{ item.title }}</h1>
-    <time class="text-muted" [attr.datetime]="item.createdDate">{{ item.createdDate | date:'yyyy/MM/dd' }}</time>
+    <time class="text-muted" [attr.datetime]="item.createdDate">
+      {{ item.createdDate | date:'yyyy/MM/dd' | persianDigits }}
+    </time>
     <img
       *ngIf="item.imageUrl"
       [src]="resolveAssetUrl(item.imageUrl)"

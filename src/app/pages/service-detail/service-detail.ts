@@ -5,6 +5,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { switchMap } from 'rxjs';
 import { ServiceDto } from '../../models/api.models';
 import { ServiceData } from '../../services/service-data';
+import { slugify } from '../../utils/slug';
 
 @Component({
   selector: 'app-service-detail',
@@ -64,6 +65,6 @@ export class ServiceDetail implements OnInit {
   }
 
   private slugify(value: string): string {
-    return value.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+    return slugify(value);
   }
 }
