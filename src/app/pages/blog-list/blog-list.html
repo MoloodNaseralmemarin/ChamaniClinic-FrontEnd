@@ -1,0 +1,66 @@
+<main id="main-content" class="blog-list-page">
+  <div class="container">
+    <header class="blog-list-header">
+      <p class="section-eyebrow">مقالات کلینیک</p>
+      <h1 class="section-title">همه مقالات</h1>
+      <p class="blog-list-intro">
+        نکته‌ها و راهنماهای دکتر وحید چمنی درباره ارتوز، پروتز و سلامت حرکت.
+      </p>
+    </header>
+
+    @if (loading()) {
+      <p class="text-center text-muted" role="status">در حال دریافت مطالب...</p>
+    } @else if (errorMessage()) {
+      <p class="alert alert-warning text-center" role="alert">{{ errorMessage() }}</p>
+    } @else if (blogs().length) {
+      <div class="row g-4">
+        @for (blog of blogs(); track blog.id) {
+          <div class="col-12 col-md-6 col-lg-4">
+            <app-blog-card [blog]="blog" />
+          </div>
+        }
+      </div>
+
+      @if (totalPages() > 1) {
+        <nav class="blog-pagination" aria-label="صفحه‌بندی مقالات">
+          <button
+            type="button"
+            class="page-btn"
+            [disabled]="!hasPreviousPage()"
+            (click)="goTo(page() - 1)"
+            aria-label="صفحه قبل"
+          >
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </button>
+
+          @for (p of pageNumbers(); track p) {
+            <button
+              type="button"
+              class="page-btn"
+              [class.is-active]="p === page()"
+              [attr.aria-current]="p === page() ? 'page' : null"
+              (click)="goTo(p)"
+            >
+              {{ p | persianDigits }}
+            </button>
+          }
+
+          <button
+            type="button"
+            class="page-btn"
+            [disabled]="!hasNextPage()"
+            (click)="goTo(page() + 1)"
+            aria-label="صفحه بعد"
+          >
+            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+          </button>
+        </nav>
+        <p class="blog-pagination__status" role="status">
+          صفحه {{ page() | persianDigits }} از {{ totalPages() | persianDigits }}
+        </p>
+      }
+    } @else {
+      <p class="text-center text-muted">مطلبی برای نمایش وجود ندارد.</p>
+    }
+  </div>
+</main>
