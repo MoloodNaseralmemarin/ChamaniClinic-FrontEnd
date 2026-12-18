@@ -3,8 +3,8 @@ import { SiteSettingsData } from '../../services/site-settings-data';
 import { resolveAssetUrl } from '../../utils/asset-url';
 import { ImageFormat, imageSrcset } from '../../utils/responsive-image';
 
-const HERO_DESKTOP_FALLBACK = '/images/optimized/hero/hero-background-1410.webp';
-const HERO_MOBILE_FALLBACK = '/images/optimized/hero/hero-background-mobile-768.webp';
+const HERO_DESKTOP_FALLBACK = '/images/optimized/hero/doctor-full.webp';
+const HERO_MOBILE_FALLBACK = '/images/optimized/hero/doctor-full-mobile.webp';
 
 @Component({
   selector: 'app-banner',
