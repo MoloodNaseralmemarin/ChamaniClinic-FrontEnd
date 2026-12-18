@@ -8,7 +8,7 @@ const BY_LOWER_PATH = new Map(
 
 /**
  * Same file name in another folder (the CMS returns e.g. `/images/hero-background.webp`
- * while the file lives in `/images/banner/`). Only used when the name is unique.
+ * while the file lives in `/images/optimized/hero/`). Only used when the name is unique.
  */
 const BY_FILE_NAME = new Map<string, ResponsiveImageSet | null>();
 for (const [path, set] of Object.entries(IMAGE_SETS)) {

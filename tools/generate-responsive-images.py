@@ -29,14 +29,16 @@ WEBP_QUALITY = 82
 AVIF_QUALITY = 52
 
 # (source path, output group, output basename, widths below source width)
+# The original source files were renamed/moved into images/optimized; these
+# entries point at the largest surviving copy of each image.
 GENERATE = [
-    ("images/banner/hero-background.webp", "hero", "hero-background", [480, 768, 1200]),
-    ("images/banner/hero-background-mobile.webp", "hero", "hero-background-mobile", [480]),
-    ("images/banner/doctor-full.webp", "doctor", "doctor-full", [480, 768, 1100]),
-    ("images/banner/doctor-full-mobile.webp", "doctor", "doctor-full-mobile", [480]),
-    ("images/dog1.webp", "doctor", "dog1", [480, 768, 1100]),
-    ("images/img.jpg", "about", "about", [480, 768, 1200]),
-    ("images/logo.jpg", "logo", "logo", [228]),
+    ("images/optimized/hero/hero-background-1410.webp", "hero", "hero-background", [480, 768, 1200]),
+    ("images/optimized/hero/hero-background-mobile-768.webp", "hero", "hero-background-mobile", [480]),
+    ("images/optimized/doctor/doctor-full-1376.webp", "doctor", "doctor-full", [480, 768, 1100]),
+    ("images/optimized/doctor/doctor-full-mobile-768.webp", "doctor", "doctor-full-mobile", [480]),
+    ("images/optimized/doctor/dog1-1280.webp", "doctor", "dog1", [480, 768, 1100]),
+    ("images/optimized/about/about-1500.webp", "about", "about", [480, 768, 1200]),
+    ("images/optimized/logo/logo-456.webp", "logo", "logo", [228]),
 ]
 
 GALLERY = [f"images/galleryImage/H{i}.jpg" for i in range(1, 7)]

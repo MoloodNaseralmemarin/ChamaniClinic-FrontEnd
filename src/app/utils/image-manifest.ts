@@ -14,7 +14,7 @@ export interface ResponsiveImageSet {
 
 export const IMAGE_SETS: Record<string, ResponsiveImageSet> = 
 {
-  "/images/banner/hero-background.webp": {
+  "/images/optimized/hero/hero-background.webp": {
     "width": 1410,
     "height": 752,
     "variants": [
@@ -44,7 +44,7 @@ export const IMAGE_SETS: Record<string, ResponsiveImageSet> =
       }
     ]
   },
-  "/images/banner/hero-background-mobile.webp": {
+  "/images/optimized/hero/hero-background-mobile.webp": {
     "width": 768,
     "height": 410,
     "variants": [
@@ -62,7 +62,7 @@ export const IMAGE_SETS: Record<string, ResponsiveImageSet> =
       }
     ]
   },
-  "/images/banner/doctor-full.webp": {
+  "/images/optimized/doctor/doctor-full.webp": {
     "width": 1376,
     "height": 768,
     "variants": [
@@ -92,7 +92,7 @@ export const IMAGE_SETS: Record<string, ResponsiveImageSet> =
       }
     ]
   },
-  "/images/banner/doctor-full-mobile.webp": {
+  "/images/optimized/doctor/doctor-full-mobile.webp": {
     "width": 768,
     "height": 429,
     "variants": [
